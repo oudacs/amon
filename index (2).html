@@ -1,0 +1,1932 @@
+<!DOCTYPE html><html lang="en" dir="ltr" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AMUN — Your Complete Travel Companion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond, Cinzel, Plus Jakarta Sans (EN) & Cairo (Egyptian Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&amp;family=Cinzel:wght@500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0b0705',
+            espresso: '#130c08',
+            cardDark: '#19110c',
+            gold: {
+              DEFAULT: '#d4a359',
+              light: '#f0c980',
+              dark: '#9e7232',
+              glow: 'rgba(212, 163, 89, 0.35)'
+            },
+            ivory: '#f6efe6',
+            sand: '#b5a494'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            cinzel: ['"Cinzel"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '"Cairo"', 'sans-serif'],
+            arabic: ['"Cairo"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0b0705;
+      color: #f6efe6;
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      overflow-x: hidden;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+    }
+    html[dir="rtl"] .font-serif {
+      font-family: 'Cairo', serif;
+      letter-spacing: 0 !important;
+    }
+
+    .hieroglyph-pattern {
+      background-image: radial-gradient(rgba(212, 163, 89, 0.08) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    .gold-border {
+      border: 1px solid rgba(212, 163, 89, 0.22);
+    }
+    .gold-card {
+      background: linear-gradient(145deg, rgba(28, 19, 13, 0.92), rgba(16, 11, 8, 0.96));
+      border: 1px solid rgba(212, 163, 89, 0.22);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gold-card:hover {
+      border-color: rgba(240, 201, 128, 0.65);
+      box-shadow: 0 14px 36px -12px rgba(212, 163, 89, 0.25);
+      transform: translateY(-3px);
+    }
+
+    .timeline-halo {
+      box-shadow: 0 0 28px 6px rgba(240, 195, 110, 0.55), inset 0 0 14px rgba(255, 232, 179, 0.6);
+      border-color: #ffe2a6 !important;
+      transform: scale(1.14);
+    }
+
+    .scanner-corner {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-color: #5eead4;
+      box-shadow: 0 0 10px rgba(94, 234, 212, 0.7);
+      transition: all 0.3s ease;
+    }
+    .group:hover .scanner-corner {
+      border-color: #f0c980;
+      box-shadow: 0 0 14px rgba(240, 201, 128, 0.9);
+    }
+
+    @keyframes scanLaser {
+      0%, 100% { top: 8%; opacity: 0.35; }
+      50% { top: 88%; opacity: 1; }
+    }
+    .scan-laser {
+      animation: scanLaser 2.6s ease-in-out infinite;
+    }
+
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .wave-bar {
+      animation: wavePulse 0.9s ease-in-out infinite;
+      transform-origin: bottom;
+    }
+    .wave-paused .wave-bar {
+      animation-play-state: paused;
+      transform: scaleY(0.3);
+    }
+
+    @keyframes pinRipple {
+      0% { transform: scale(0.9); opacity: 0.9; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    .pin-ripple {
+      animation: pinRipple 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #0b0705; }
+    ::-webkit-scrollbar-thumb { background: #3b2818; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #d4a359; }
+  
+/* ===== AMUN additions ===== */
+html,body{max-width:100%;overflow-x:hidden}
+img,svg,video{max-width:100%}
+.spa-view,footer{max-width:100%;overflow-x:clip}
+.glyph{display:inline-block;font-family:'Noto Sans Egyptian Hieroglyphs',serif;color:#3a2a1c;transition:color .4s,text-shadow .4s;cursor:default;user-select:none}
+.glyph:hover,.glyph:active{color:#f5c542;text-shadow:0 0 12px #f5c542,0 0 26px rgba(245,197,66,.6)}
+.frieze{display:flex;justify-content:space-around;overflow:hidden;background:#0e0906;border-bottom:1px solid rgba(212,163,89,.2);padding:.35rem .5rem;font-size:1.5rem}
+#loader{position:fixed;inset:0;z-index:100;background:#0b0705;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;transition:opacity .5s}
+@keyframes spinY{to{transform:rotateY(360deg)}}
+@keyframes eyeGlow{0%,100%{filter:drop-shadow(0 0 4px #d4a359)}50%{filter:drop-shadow(0 0 18px #f5c542)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.ldr-eye{animation:eyeGlow 2s ease-in-out infinite,blink 2.4s infinite}
+.ldr-ankh{animation:spinY 2.4s linear infinite;filter:drop-shadow(0 0 10px rgba(245,197,66,.7))}
+#leafletMap{position:relative;z-index:0;isolation:isolate;background:#0b0705}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#0b0705;border-top:1px solid rgba(212,163,89,.6);padding:.3rem .25rem calc(.3rem + env(safe-area-inset-bottom,0px))}
+.tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:.35rem 0;font-size:11px;font-weight:700;color:#f6efe6;border-radius:.6rem;min-width:0}
+.tabbar .mid{background:linear-gradient(135deg,#f0c980,#c49245);color:#0b0705}
+@media(min-width:1280px){.tabbar{display:none}}
+@media(max-width:1279px){#floatingChatTrigger{bottom:84px!important}#audioGuideBar{bottom:64px!important}}
+#chatDrawer{max-width:calc(100vw - 1rem)}
+@media(max-width:639px){
+ header nav{padding-left:.6rem;padding-right:.6rem;gap:.4rem}
+ header nav>button:first-child{min-width:0}
+ header nav [data-i18n="brandSub"],header nav [data-i18n="btnLogin"]{display:none}
+ header nav button[onclick="toggleLanguage()"] svg{display:none}
+ header nav button[onclick="toggleLanguage()"],header nav button[onclick="openLoginModal()"]{padding:.4rem .6rem}
+}
+@media(prefers-reduced-motion:reduce){.ldr-eye,.ldr-ankh{animation:none}}
+
+.leaflet-container img,.leaflet-container .leaflet-tile{max-width:none!important;max-height:none!important}
+.leaflet-container svg{max-width:none!important;max-height:none!important;display:inline}
+.leaflet-container{font-family:inherit}
+html.light{filter:invert(1) hue-rotate(180deg);background:#0b0705}
+html.light img,html.light video,html.light #leafletMap,html.light #loader{filter:invert(1) hue-rotate(180deg)}
+.pic{position:relative;overflow:hidden;border-radius:1rem}
+.pic img{width:100%;height:13rem;object-fit:cover;display:block;background:#1c120c}
+.pic .cap{position:absolute;left:0;right:0;bottom:0;padding:2.5rem 1rem .9rem;background:linear-gradient(to top,#0b0705 15%,rgba(11,7,5,.75) 60%,transparent)}
+@media(max-width:1535px){.nav-pill{padding:.375rem .6rem}.nav-pill i{display:none}}
+@media(max-width:389px){header nav button[onclick="openSearchModal()"]{display:none}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Egyptian+Hieroglyphs&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian pb-24">
+<div id="loader"><svg class="ldr-eye" width="130" height="64" viewBox="0 0 120 60" fill="none" stroke="#f0c980" stroke-width="3" stroke-linecap="round"><path d="M6 28C30 6 78 6 102 28C78 46 30 46 6 28Z"/><circle cx="54" cy="28" r="9" fill="#d4a359"/><path d="M54 40V52C54 57 62 58 66 54M28 38C24 46 18 50 10 50"/></svg><svg class="ldr-ankh" width="38" height="66" viewBox="0 0 40 70" fill="none" stroke="#f0c980" stroke-width="5" stroke-linecap="round"><ellipse cx="20" cy="16" rx="9" ry="12"/><path d="M20 28V66M6 40H34"/></svg><p class="font-cinzel text-gold-light tracking-widest text-sm">LOADING EGYPT...</p></div>
+
+  <!-- ==================== GLOBAL TOP NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 w-full bg-[#0b0705]/85 backdrop-blur-xl border-b border-gold/20">
+    <nav class="max-w-[1400px] mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between gap-3">
+      <button onclick="switchView(&#39;home&#39;)" class="flex items-center gap-3 text-start group focus:outline-none">
+        <div class="w-10 h-10 rounded-full bg-gold/10 border border-gold/45 flex items-center justify-center shadow-[0_0_20px_rgba(212,163,89,0.22)] group-hover:border-gold-light transition">
+          <svg class="w-6 h-6 text-gold-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2C9.5 2 8 4.2 8 6.8C8 9.2 10.2 11.2 12 12C13.8 11.2 16 9.2 16 6.8C16 4.2 14.5 2 12 2Z"></path>
+            <path d="M5 12H19"></path>
+            <path d="M12 12V22"></path>
+            <circle cx="12" cy="6.8" r="1.2" fill="currentColor"></circle>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="block font-serif text-lg sm:text-xl font-bold text-ivory tracking-wide" data-i18n="brandTitle">Digital Egypt</span>
+          <span class="block font-serif text-xs sm:text-sm text-gold font-medium" data-i18n="brandSub">Companion</span>
+        </div>
+      </button>
+
+      <div class="hidden xl:flex items-center gap-1 bg-[#140d09]/90 px-2 py-1.5 rounded-full border border-gold/20">
+        <button onclick="switchView(&#39;home&#39;)" data-nav="home" class="nav-pill active flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition">
+          <i data-lucide="home" class="w-3.5 h-3.5"></i>
+          <span data-i18n="navHome">Home</span>
+        </button>
+        <button onclick="switchView(&#39;map&#39;)" data-nav="map" class="nav-pill flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition">
+          <i data-lucide="map" class="w-3.5 h-3.5"></i>
+          <span data-i18n="navMap">Interactive Map</span>
+        </button>
+        <button onclick="switchView(&#39;timeline&#39;)" data-nav="timeline" class="nav-pill flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition">
+          <i data-lucide="landmark" class="w-3.5 h-3.5"></i>
+          <span data-i18n="navTimeline">Egypt Through Time</span>
+        </button>
+        <button onclick="switchView(&#39;culture&#39;)" data-nav="culture" class="nav-pill flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span data-i18n="navCulture">Culture &amp; Heritage</span>
+        </button>
+        <button onclick="switchView(&#39;vision&#39;)" data-nav="vision" class="nav-pill flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition">
+          <i data-lucide="scan-face" class="w-3.5 h-3.5"></i>
+          <span data-i18n="navVision">AI Vision</span>
+        </button>
+        <button onclick="switchView(&#39;foryou&#39;)" data-nav="foryou" class="nav-pill flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition">
+          <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+          <span data-i18n="navForYou">For You</span>
+        </button><button onclick="switchView('about')" data-nav="about" class="nav-pill flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition"><i data-lucide="info" class="w-3.5 h-3.5"></i><span data-i18n="navAbout">About</span></button><button onclick="switchView('museums')" data-nav="museums" class="nav-pill flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition"><i data-lucide="landmark" class="w-3.5 h-3.5"></i><span>Museums</span></button><button onclick="switchView('trips')" data-nav="trips" class="nav-pill flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition"><i data-lucide="landmark" class="w-3.5 h-3.5"></i><span>Trips</span></button>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button onclick="openSearchModal()" aria-label="Search" class="w-9 h-9 rounded-full bg-[#170f0a] border border-gold/25 flex items-center justify-center text-ivory/80 hover:text-gold-light hover:border-gold transition">
+          <i data-lucide="search" class="w-4 h-4"></i>
+        </button>
+        <button onclick="toggleTheme()" aria-label="Toggle light or dark mode" class="w-9 h-9 rounded-full bg-[#170f0a] border border-gold/30 flex items-center justify-center text-gold-light shrink-0"><i data-lucide="sun-moon" class="w-4 h-4"></i></button>
+        <button onclick="toggleLanguage()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#170f0a] border border-gold/35 text-xs font-semibold text-gold-light hover:bg-gold/15 transition">
+          <i data-lucide="globe" class="w-3.5 h-3.5 text-gold"></i>
+          <span id="langToggleLabel">EN | مصري</span>
+        </button>
+        <button onclick="openLoginModal()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gradient-to-r from-[#26180f] to-[#170f0a] border border-gold/45 text-gold-light text-xs font-semibold hover:bg-gold hover:text-obsidian transition">
+          <i data-lucide="user" class="w-3.5 h-3.5"></i>
+          <span data-i18n="btnLogin">Login</span>
+        </button>
+        <button onclick="toggleMobileDrawer()" class="xl:hidden w-9 h-9 rounded-full bg-[#170f0a] border border-gold/30 flex items-center justify-center text-ivory">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobileDrawer" class="hidden xl:hidden px-4 pb-4 pt-2 border-t border-gold/15 bg-[#0e0906] grid grid-cols-2 sm:grid-cols-3 gap-2">
+      <button onclick="switchView(&#39;home&#39;); toggleMobileDrawer()" class="px-3 py-2.5 rounded-xl bg-gold/15 border border-gold/35 text-gold-light text-xs font-semibold text-start flex items-center gap-2">
+        <i data-lucide="home" class="w-3.5 h-3.5"></i> <span data-i18n="navHome">Home</span>
+      </button>
+      <button onclick="switchView(&#39;map&#39;); toggleMobileDrawer()" class="px-3 py-2.5 rounded-xl bg-[#18100b] border border-gold/20 text-ivory text-xs font-medium text-start flex items-center gap-2">
+        <i data-lucide="map" class="w-3.5 h-3.5 text-gold"></i> <span data-i18n="navMap">Interactive Map</span>
+      </button>
+      <button onclick="switchView(&#39;timeline&#39;); toggleMobileDrawer()" class="px-3 py-2.5 rounded-xl bg-[#18100b] border border-gold/20 text-ivory text-xs font-medium text-start flex items-center gap-2">
+        <i data-lucide="landmark" class="w-3.5 h-3.5 text-gold"></i> <span data-i18n="navTimeline">Egypt Through Time</span>
+      </button>
+      <button onclick="switchView(&#39;culture&#39;); toggleMobileDrawer()" class="px-3 py-2.5 rounded-xl bg-[#18100b] border border-gold/20 text-ivory text-xs font-medium text-start flex items-center gap-2">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold"></i> <span data-i18n="navCulture">Culture &amp; Heritage</span>
+      </button>
+      <button onclick="switchView(&#39;vision&#39;); toggleMobileDrawer()" class="px-3 py-2.5 rounded-xl bg-[#18100b] border border-gold/20 text-ivory text-xs font-medium text-start flex items-center gap-2">
+        <i data-lucide="scan-face" class="w-3.5 h-3.5 text-gold"></i> <span data-i18n="navVision">AI Vision</span>
+      </button>
+      <button onclick="switchView(&#39;foryou&#39;); toggleMobileDrawer()" class="px-3 py-2.5 rounded-xl bg-[#18100b] border border-gold/20 text-ivory text-xs font-medium text-start flex items-center gap-2">
+        <i data-lucide="compass" class="w-3.5 h-3.5 text-gold"></i> <span data-i18n="navForYou">For You</span>
+      </button>
+    <button onclick="switchView('about'); toggleMobileDrawer()" class="px-3 py-2.5 rounded-xl bg-[#18100b] border border-gold/20 text-ivory text-xs font-medium text-start flex items-center gap-2"><i data-lucide="info" class="w-3.5 h-3.5 text-gold"></i> <span data-i18n="navAbout">About</span></button><button onclick="switchView('museums'); toggleMobileDrawer()" class="px-3 py-2.5 rounded-xl bg-[#18100b] border border-gold/20 text-ivory text-xs font-medium text-start flex items-center gap-2"><i data-lucide="landmark" class="w-3.5 h-3.5 text-gold"></i> <span>Museums &amp; Artifacts</span></button><button onclick="switchView('trips'); toggleMobileDrawer()" class="px-3 py-2.5 rounded-xl bg-[#18100b] border border-gold/20 text-ivory text-xs font-medium text-start flex items-center gap-2"><i data-lucide="landmark" class="w-3.5 h-3.5 text-gold"></i> <span>Trips</span></button>
+    </div>
+  </header>
+  <div class="frieze" aria-hidden="true"><span class="glyph">𓋹</span><span class="glyph">𓂀</span><span class="glyph">𓆣</span><span class="glyph">𓊽</span><span class="glyph">𓌀</span><span class="glyph">𓆸</span><span class="glyph">𓇳</span><span class="glyph">𓅓</span><span class="glyph">𓋹</span><span class="glyph">𓂀</span><span class="glyph">𓆣</span><span class="glyph">𓊽</span></div>
+
+  <!-- ==================== SPA VIEW 1: HOME VIEW ==================== -->
+  <section id="view-home" class="spa-view">
+    <div class="relative min-h-[680px] lg:min-h-[750px] flex flex-col justify-between overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <img src="images/image_1.png" alt="Pyramids of Giza &amp; Great Sphinx at sunset" onerror="handleImgError(this, &#39;Pyramids of Giza&#39;)" class="w-full h-full object-cover object-center scale-105 brightness-90 contrast-110">
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0b0705] via-[#0b0705]/75 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0b0705] via-transparent to-[#0b0705]/60"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_72%_42%,rgba(235,168,78,0.22),transparent_55%)]"></div>
+      </div>
+
+      <div class="relative z-10 max-w-[1400px] w-full mx-auto px-5 sm:px-8 lg:px-12 my-auto py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
+          <div class="lg:col-span-7 max-w-2xl">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-7 h-[1.5px] bg-gold"></span>
+              <span class="text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-gold-light" data-i18n="heroEyebrow">
+                Discover • Explore • Experience
+              </span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-[66px] font-bold text-ivory leading-[1.06] drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]" data-i18n="heroTitle">
+              Digital Egypt<br>Companion
+            </h1>
+
+            <p class="mt-5 text-base sm:text-lg text-sand/95 max-w-lg leading-relaxed" data-i18n="heroSubtitle">
+              Your intelligent guide to the land of pharaohs, where history comes to life...
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+              <button onclick="switchView(&#39;map&#39;)" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-gradient-to-r from-[#e6b86a] via-[#d4a359] to-[#b8863b] text-obsidian font-bold text-sm shadow-[0_8px_28px_rgba(212,163,89,0.4)] hover:brightness-110 transition">
+                <i data-lucide="compass" class="w-4 h-4 stroke-[2.2]"></i>
+                <span data-i18n="ctaExplore">Explore Egypt</span>
+              </button>
+
+              <button onclick="openVideoModal()" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#17100b]/85 backdrop-blur-md border border-gold/40 text-ivory font-medium text-sm hover:border-gold hover:bg-gold/10 transition">
+                <span class="w-6 h-6 rounded-full bg-gold/20 border border-gold/50 flex items-center justify-center text-gold-light">
+                  <i data-lucide="play" class="w-3 h-3 fill-current"></i>
+                </span>
+                <span data-i18n="ctaVideo">Watch Video</span>
+              </button>
+
+              <button onclick="playAudioGuide(&#39;Welcome to Digital Egypt Companion&#39;, &#39;Discover 5,000 years of Egyptian history, vibrant street culture, and AI-guided adventures across Cairo, Luxor, Aswan, and beyond.&#39;, &#39;أهلاً بيك في رفيق مصر الرقمي! استكشف ٥٠٠٠ سنة من الحضارة، والأكل المصري الأصيل، والأماكن الأثرية بمساعدة الذكاء الاصطناعي.&#39;)" class="inline-flex items-center gap-2 px-4 py-3.5 rounded-full bg-gold/10 border border-gold/30 text-gold-light text-xs font-semibold hover:bg-gold/20 transition">
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+                <span data-i18n="ctaAudioIntro">Audio Intro</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hidden lg:flex lg:col-span-5 justify-end items-center pr-6">
+            <div class="text-end transform -rotate-2 select-none">
+              <p class="font-serif italic text-3xl text-ivory/90 drop-shadow-lg" data-i18n="poeticLine1">Egypt...</p>
+              <p class="font-serif italic text-2xl text-gold-light drop-shadow-lg" data-i18n="poeticLine2">A timeless journey</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 space-y-14 mt-4">
+      <div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-4 flex flex-col justify-center py-4">
+            <div class="flex items-center gap-2.5 mb-3">
+              <span class="w-5 h-[1.5px] bg-gold"></span>
+              <span class="text-xs font-semibold tracking-[0.18em] uppercase text-gold" data-i18n="secExploreTag">Explore Egypt</span>
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory leading-tight" data-i18n="secExploreTitle">
+              Discover Our<br>Amazing World
+            </h2>
+            <p class="mt-3 text-sm text-sand leading-relaxed max-w-xs" data-i18n="secExploreDesc">
+              From ancient wonders to vibrant culture, explore the best of Egypt.
+            </p>
+            <div class="mt-6">
+              <button onclick="switchView(&#39;map&#39;)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1a110b] border border-gold/40 text-gold-light text-xs font-semibold hover:bg-gold hover:text-obsidian transition">
+                <span data-i18n="btnStartExploring">Start Exploring</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div onclick="switchView(&#39;map&#39;)" class="group relative rounded-2xl overflow-hidden gold-card cursor-pointer flex flex-col justify-between min-h-[280px]">
+              <img src="images/image_1.png" alt="Giza Pyramids" onerror="handleImgError(this, &#39;Tourist Places&#39;)" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0d0805] via-[#0d0805]/50 to-transparent"></div>
+              <div class="relative z-10 p-4 flex justify-end">
+                <span class="w-8 h-8 rounded-full bg-obsidian/70 border border-gold/30 flex items-center justify-center text-gold-light"><i data-lucide="map-pin" class="w-4 h-4"></i></span>
+              </div>
+              <div class="relative z-10 p-4 pt-12">
+                <h3 class="font-serif text-xl font-bold text-ivory group-hover:text-gold-light transition" data-i18n="cardPlacesTitle">Tourist Places</h3>
+                <div class="mt-1.5 flex items-end justify-between gap-2">
+                  <p class="text-xs text-sand/90" data-i18n="cardPlacesSub">Discover iconic destinations</p>
+                  <span class="w-7 h-7 shrink-0 rounded-full border border-gold/40 flex items-center justify-center text-gold-light group-hover:bg-gold group-hover:text-obsidian transition"><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+                </div>
+              </div>
+            </div>
+
+            <div onclick="switchView(&#39;timeline&#39;)" class="group relative rounded-2xl overflow-hidden gold-card cursor-pointer flex flex-col justify-between min-h-[280px]">
+              <img src="images/image_2.png" alt="Karnak Temple" onerror="handleImgError(this, &#39;Historical Eras&#39;)" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0d0805] via-[#0d0805]/50 to-transparent"></div>
+              <div class="relative z-10 p-4 flex justify-end">
+                <span class="w-8 h-8 rounded-full bg-obsidian/70 border border-gold/30 flex items-center justify-center text-gold-light"><i data-lucide="hourglass" class="w-4 h-4"></i></span>
+              </div>
+              <div class="relative z-10 p-4 pt-12">
+                <h3 class="font-serif text-xl font-bold text-ivory group-hover:text-gold-light transition" data-i18n="cardErasTitle">Historical Eras</h3>
+                <div class="mt-1.5 flex items-end justify-between gap-2">
+                  <p class="text-xs text-sand/90" data-i18n="cardErasSub">Travel through 5,000 years</p>
+                  <span class="w-7 h-7 shrink-0 rounded-full border border-gold/40 flex items-center justify-center text-gold-light group-hover:bg-gold group-hover:text-obsidian transition"><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+                </div>
+              </div>
+            </div>
+
+            <div onclick="switchView(&#39;culture&#39;)" class="group relative rounded-2xl overflow-hidden gold-card cursor-pointer flex flex-col justify-between min-h-[280px]">
+              <img src="images/image_3.png" alt="Islamic Cairo Culture" onerror="handleImgError(this, &#39;Culture &amp; Heritage&#39;)" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0d0805] via-[#0d0805]/50 to-transparent"></div>
+              <div class="relative z-10 p-4 flex justify-end">
+                <span class="w-8 h-8 rounded-full bg-obsidian/70 border border-gold/30 flex items-center justify-center text-gold-light"><i data-lucide="music" class="w-4 h-4"></i></span>
+              </div>
+              <div class="relative z-10 p-4 pt-12">
+                <h3 class="font-serif text-xl font-bold text-ivory group-hover:text-gold-light transition" data-i18n="cardCultureTitle">Culture &amp; Heritage</h3>
+                <div class="mt-1.5 flex items-end justify-between gap-2">
+                  <p class="text-xs text-sand/90" data-i18n="cardCultureSub">Tahteeb, music, food &amp; crafts</p>
+                  <span class="w-7 h-7 shrink-0 rounded-full border border-gold/40 flex items-center justify-center text-gold-light group-hover:bg-gold group-hover:text-obsidian transition"><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+                </div>
+              </div>
+            </div>
+
+            <div onclick="switchView(&#39;vision&#39;)" class="group relative rounded-2xl overflow-hidden gold-card cursor-pointer flex flex-col justify-between min-h-[280px]">
+              <img src="images/image_4.png" alt="Egyptian Artifact AI Scan" onerror="handleImgError(this, &#39;AI Vision&#39;)" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0d0805] via-[#0d0805]/45 to-[#06181a]/45"></div>
+              <div class="absolute inset-5 pointer-events-none z-10">
+                <div class="scanner-corner top-0 left-0 border-t-2 border-l-2 rounded-tl-md"></div>
+                <div class="scanner-corner top-0 right-0 border-t-2 border-r-2 rounded-tr-md"></div>
+                <div class="scanner-corner bottom-12 left-0 border-b-2 border-l-2 rounded-bl-md"></div>
+                <div class="scanner-corner bottom-12 right-0 border-b-2 border-r-2 rounded-br-md"></div>
+                <div class="scan-laser absolute left-2 right-2 h-[1.5px] bg-gradient-to-r from-transparent via-teal-300 to-transparent"></div>
+              </div>
+              <div class="relative z-10 p-4 flex justify-between items-center">
+                <span class="px-2 py-0.5 rounded-full bg-teal-400/15 border border-teal-300/40 text-[10px] font-bold tracking-wider text-teal-200 uppercase">AI Scan</span>
+              </div>
+              <div class="relative z-10 p-4 pt-12">
+                <h3 class="font-serif text-xl font-bold text-ivory group-hover:text-gold-light transition" data-i18n="cardVisionTitle">AI Vision</h3>
+                <div class="mt-1.5 flex items-end justify-between gap-2">
+                  <p class="text-xs text-sand/90" data-i18n="cardVisionSub">Scan &amp; identify artifacts</p>
+                  <span class="w-7 h-7 shrink-0 rounded-full border border-gold/40 flex items-center justify-center text-gold-light group-hover:bg-gold group-hover:text-obsidian transition"><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Home Interactive Timeline Strip -->
+      <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#140d09] via-[#1c120b] to-[#23160d] gold-border p-6 sm:p-8 lg:p-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-4">
+            <div class="flex items-center gap-2.5 mb-2">
+              <span class="w-5 h-[1.5px] bg-gold"></span>
+              <span class="text-xs font-semibold tracking-[0.18em] uppercase text-gold" data-i18n="secTimelineTag">Journey Through Time</span>
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory" data-i18n="secTimelineTitle">Interactive Timeline</h2>
+            <p id="homeEraPreviewText" class="mt-3 text-sm text-sand leading-relaxed">
+              Click an era to preview Egypt&#39;s architectural &amp; cultural evolution, or open the full relational timeline explorer.
+            </p>
+            <button onclick="switchView(&#39;timeline&#39;)" class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-obsidian/80 border border-gold/40 text-gold-light text-xs font-semibold hover:bg-gold hover:text-obsidian transition">
+              <span data-i18n="btnExploreTimeline">Open Full Timeline</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <div class="lg:col-span-8 relative py-3">
+            <div class="hidden sm:block absolute left-[10%] right-[10%] top-[50px] h-[2px] bg-gradient-to-r from-gold/20 via-gold to-gold/25"></div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-5 relative z-10">
+              <button onclick="previewHomeEra(0)" class="home-era-btn group flex flex-col items-center text-center">
+                <div id="home-era-ring-0" class="w-20 h-20 rounded-full overflow-hidden border-2 border-gold/45 transition-all duration-300">
+                  <img src="images/image_1.png" alt="Ancient Egypt" onerror="handleImgError(this, &#39;Ancient Egypt&#39;)" class="w-full h-full object-cover">
+                </div>
+                <span class="mt-3 font-serif text-base font-bold text-ivory group-hover:text-gold-light">Ancient Egypt</span>
+                <span class="text-[11px] text-sand">3100 – 30 BC</span>
+              </button>
+
+              <button onclick="previewHomeEra(1)" class="home-era-btn group flex flex-col items-center text-center">
+                <div id="home-era-ring-1" class="w-20 h-20 rounded-full overflow-hidden border-2 border-gold/45 transition-all duration-300">
+                  <img src="images/image_5.png" alt="Greco-Roman Egypt" onerror="handleImgError(this, &#39;Greco-Roman&#39;)" class="w-full h-full object-cover">
+                </div>
+                <span class="mt-3 font-serif text-base font-bold text-ivory group-hover:text-gold-light">Greco-Roman</span>
+                <span class="text-[11px] text-sand">332 BC – 395 AD</span>
+              </button>
+
+              <button onclick="previewHomeEra(2)" class="home-era-btn group flex flex-col items-center text-center">
+                <div id="home-era-ring-2" class="timeline-halo w-20 h-20 rounded-full overflow-hidden border-2 border-gold transition-all duration-300">
+                  <img src="images/image_3.png" alt="Islamic Cairo" onerror="handleImgError(this, &#39;Islamic Era&#39;)" class="w-full h-full object-cover">
+                </div>
+                <span class="mt-3 font-serif text-base font-bold text-gold-light">Islamic Era</span>
+                <span class="text-[11px] text-gold-light/80">641 – 1517 AD</span>
+              </button>
+
+              <button onclick="previewHomeEra(3)" class="home-era-btn group flex flex-col items-center text-center">
+                <div id="home-era-ring-3" class="w-20 h-20 rounded-full overflow-hidden border-2 border-gold/45 transition-all duration-300">
+                  <img src="images/image_6.png" alt="Modern Egypt" onerror="handleImgError(this, &#39;Modern Egypt&#39;)" class="w-full h-full object-cover">
+                </div>
+                <span class="mt-3 font-serif text-base font-bold text-ivory group-hover:text-gold-light">Modern Egypt</span>
+                <span class="text-[11px] text-sand">1805 – Present</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="relative rounded-2xl overflow-hidden gold-card p-6 flex items-center justify-between min-h-[185px]">
+          <div class="relative z-10 max-w-[62%]">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-7 h-7 rounded-lg bg-gold/15 border border-gold/35 flex items-center justify-center text-gold-light"><i data-lucide="message-square-text" class="w-3.5 h-3.5"></i></span>
+              <h3 class="font-serif text-xl font-bold text-ivory" data-i18n="bentoAskTitle">Ask Egypt</h3>
+            </div>
+            <p class="text-xs text-sand leading-relaxed mb-4" data-i18n="bentoAskDesc">Your AI assistant for verified Egyptian history &amp; travel tips.</p>
+            <button onclick="toggleChatDrawer()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#e6b86a] to-[#c49245] text-obsidian font-bold text-xs hover:brightness-110 transition">
+              <span data-i18n="btnChatNow">Chat Now</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <div class="w-24 h-28 shrink-0">
+            <svg viewBox="0 0 140 160" class="w-full h-full drop-shadow-xl">
+              <path d="M35 55 C35 20, 105 20, 105 55 L118 118 L98 118 L95 85 L45 85 L42 118 L22 118 Z" fill="url(#goldGradHome)" stroke="#fce3a6" stroke-width="1.5"></path>
+              <path d="M36 45 L104 45 M32 60 L108 60 M28 75 L112 75" stroke="#241509" stroke-width="3"></path>
+              <rect x="46" y="46" width="48" height="34" rx="14" fill="#140d09" stroke="#e6b86a" stroke-width="2"></rect>
+              <circle cx="60" cy="63" r="5" fill="#38bdf8"></circle><circle cx="80" cy="63" r="5" fill="#38bdf8"></circle>
+              <rect x="48" y="92" width="44" height="44" rx="12" fill="url(#goldGradHome)" stroke="#fce3a6" stroke-width="1.5"></rect>
+              <defs><linearGradient id="goldGradHome" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f7d794"></stop><stop offset="100%" stop-color="#8c6224"></stop></linearGradient></defs>
+            </svg>
+          </div>
+        </div>
+
+        <div class="relative rounded-2xl overflow-hidden gold-card p-6 flex items-center justify-between min-h-[185px]">
+          <div class="absolute right-0 top-0 bottom-0 w-1/2 opacity-45 pointer-events-none">
+            <img src="images/image_7.png" alt="Egypt Map" onerror="handleImgError(this, &#39;Egypt Map&#39;)" class="w-full h-full object-cover sepia saturate-150">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#160e09] via-[#160e09]/60 to-transparent"></div>
+          </div>
+          <div class="relative z-10 max-w-[68%]">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-7 h-7 rounded-lg bg-gold/15 border border-gold/35 flex items-center justify-center text-gold-light"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i></span>
+              <h3 class="font-serif text-xl font-bold text-ivory" data-i18n="bentoMapTitle">Interactive Map</h3>
+            </div>
+            <p class="text-xs text-sand leading-relaxed mb-4" data-i18n="bentoMapDesc">Filter monuments, museums &amp; cultural spots across Egypt.</p>
+            <button onclick="switchView(&#39;map&#39;)" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#e6b86a] to-[#c49245] text-obsidian font-bold text-xs hover:brightness-110 transition">
+              <span data-i18n="btnExploreMap">Explore Map</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="relative rounded-2xl overflow-hidden gold-card p-6 flex items-center justify-between min-h-[185px]">
+          <div class="absolute right-0 top-0 bottom-0 w-1/2 opacity-50 pointer-events-none">
+            <img src="images/image_8.png" alt="Nile &amp; Desert Recommendations" onerror="handleImgError(this, &#39;For You&#39;)" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#160e09] via-[#160e09]/60 to-transparent"></div>
+          </div>
+          <div class="relative z-10 max-w-[72%]">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-7 h-7 rounded-lg bg-gold/15 border border-gold/35 flex items-center justify-center text-gold-light"><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i></span>
+              <h3 class="font-serif text-xl font-bold text-ivory leading-tight" data-i18n="bentoRecTitle">Personalized For You</h3>
+            </div>
+            <p class="text-xs text-sand leading-relaxed mb-4" data-i18n="bentoRecDesc">Take a 3-step quiz to match places with your travel vibe.</p>
+            <button onclick="switchView(&#39;foryou&#39;)" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#e6b86a] to-[#c49245] text-obsidian font-bold text-xs hover:brightness-110 transition">
+              <span data-i18n="btnGetSuggestions">Get Suggestions</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Heritage Image Gallery Preview -->
+      <div class="rounded-3xl bg-gradient-to-br from-[#140d09] via-[#18100a] to-[#110a07] gold-border p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2.5 mb-2">
+              <span class="w-5 h-[1.5px] bg-gold"></span>
+              <span class="text-xs font-semibold tracking-[0.18em] uppercase text-gold" data-i18n="galleryEyebrow">Curated Visual Archive</span>
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory" data-i18n="galleryTitle">Heritage Image Gallery Preview</h2>
+            <p class="mt-2 text-sm text-sand max-w-xl" data-i18n="galleryDesc">
+              Preview authentic Egyptian monuments, museum artifacts, Greco-Roman &amp; Islamic landmarks, and living traditions—click any frame to inspect.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="filterGalleryPreview(&#39;all&#39;, this)" class="gallery-filter-btn active px-3.5 py-1.5 rounded-full bg-gold text-obsidian text-xs font-bold transition">All (8)</button>
+            <button onclick="filterGalleryPreview(&#39;monuments&#39;, this)" class="gallery-filter-btn px-3.5 py-1.5 rounded-full bg-[#18100b] border border-gold/30 text-ivory text-xs font-medium hover:border-gold transition">Monuments</button>
+            <button onclick="filterGalleryPreview(&#39;artifacts&#39;, this)" class="gallery-filter-btn px-3.5 py-1.5 rounded-full bg-[#18100b] border border-gold/30 text-ivory text-xs font-medium hover:border-gold transition">AI Artifacts</button>
+            <button onclick="filterGalleryPreview(&#39;eras&#39;, this)" class="gallery-filter-btn px-3.5 py-1.5 rounded-full bg-[#18100b] border border-gold/30 text-ivory text-xs font-medium hover:border-gold transition">Eras</button>
+            <button onclick="filterGalleryPreview(&#39;culture&#39;, this)" class="gallery-filter-btn px-3.5 py-1.5 rounded-full bg-[#18100b] border border-gold/30 text-ivory text-xs font-medium hover:border-gold transition">Culture</button>
+          </div>
+        </div>
+
+        <div id="heritageGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SPA VIEW 2: INTERACTIVE MAP ==================== -->
+  <section id="view-map" class="spa-view hidden max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 space-y-6">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-gold/20 pb-5">
+      <div>
+        <div class="flex items-center gap-2 text-gold text-xs font-semibold uppercase tracking-widest mb-1">
+          <i data-lucide="map" class="w-4 h-4"></i>
+          <span data-i18n="mapEyebrow">Spatial Heritage Explorer</span>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-ivory" data-i18n="mapTitle">Interactive Map of Egypt</h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="filterMapCategory(&#39;all&#39;, this)" class="map-cat-btn active px-3.5 py-1.5 rounded-full bg-gold text-obsidian text-xs font-bold transition">All (6)</button>
+        <button onclick="filterMapCategory(&#39;ancient&#39;, this)" class="map-cat-btn px-3.5 py-1.5 rounded-full bg-[#18100b] border border-gold/30 text-ivory text-xs font-medium hover:border-gold transition">Pyramids &amp; Temples</button>
+        <button onclick="filterMapCategory(&#39;museum&#39;, this)" class="map-cat-btn px-3.5 py-1.5 rounded-full bg-[#18100b] border border-gold/30 text-ivory text-xs font-medium hover:border-gold transition">Museums</button>
+        <button onclick="filterMapCategory(&#39;islamic&#39;, this)" class="map-cat-btn px-3.5 py-1.5 rounded-full bg-[#18100b] border border-gold/30 text-ivory text-xs font-medium hover:border-gold transition">Islamic Cairo</button>
+        <button onclick="filterMapCategory(&#39;culture&#39;, this)" class="map-cat-btn px-3.5 py-1.5 rounded-full bg-[#18100b] border border-gold/30 text-ivory text-xs font-medium hover:border-gold transition">Coastal &amp; Culture</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div class="lg:col-span-7 relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#160e09] via-[#110a07] to-[#0b0705] gold-border min-h-[460px] sm:min-h-[520px] p-5 flex flex-col justify-between hieroglyph-pattern">
+        <div class="relative z-10 flex items-center justify-between">
+          <span class="px-3 py-1 rounded-full bg-obsidian/80 border border-gold/30 text-[11px] text-gold-light font-medium">
+            Click any glowing pin to inspect landmark
+          </span>
+          <span class="text-xs text-sand font-mono">NILE VALLEY • RED SEA • MEDITERRANEAN</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2"><button onclick="locateMe()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#f0c980] to-[#c49245] text-obsidian font-bold text-xs"><i data-lucide="locate-fixed" class="w-4 h-4"></i> Find my location</button><span id="mapLocMsg" class="text-xs text-sand">Tap a pin to discover its story.</span></div>
+        <div id="leafletMap" class="w-full h-[380px] sm:h-[460px] rounded-2xl overflow-hidden border border-gold/25"></div>
+        <div id="mapPinsContainer" class="hidden"></div>
+
+        <div id="mapQuickList" class="relative z-10 flex items-center gap-2 overflow-x-auto pb-1"></div>
+      </div>
+
+      <div class="lg:col-span-5 rounded-3xl bg-[#150e09] gold-border overflow-hidden flex flex-col justify-between">
+        <div>
+          <div class="relative h-60 sm:h-64">
+            <img id="mapDetailImg" src alt class="w-full h-full object-cover transition duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#150e09] via-[#150e09]/30 to-transparent"></div>
+            <div class="absolute top-4 left-4 flex items-center gap-2">
+              <span id="mapDetailEra" class="px-3 py-1 rounded-full bg-obsidian/85 backdrop-blur-md border border-gold/45 text-[11px] font-semibold text-gold-light"></span>
+              <span id="mapDetailCity" class="px-3 py-1 rounded-full bg-obsidian/85 backdrop-blur-md border border-white/15 text-[11px] text-ivory"></span>
+            </div>
+          </div>
+
+          <div class="p-6">
+            <h2 id="mapDetailTitle" class="font-serif text-2xl sm:text-3xl font-bold text-ivory"></h2>
+            <p id="mapDetailDesc" class="mt-3 text-sm text-sand leading-relaxed"></p>
+
+            <div class="mt-5 p-3.5 rounded-2xl bg-[#1f150e] border border-gold/25 flex items-start gap-3">
+              <i data-lucide="clock" class="w-4 h-4 text-gold-light shrink-0 mt-0.5"></i>
+              <div>
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-gold-light">Best Time &amp; Insider Tip</span>
+                <p id="mapDetailTip" class="text-xs text-ivory/90 mt-0.5"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 pt-0 flex flex-wrap items-center gap-3">
+          <button id="mapAudioBtn" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-[#e6b86a] to-[#c49245] text-obsidian font-bold text-xs hover:brightness-110 transition">
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+            <span data-i18n="listenAudioGuide">Listen via Audio Guide</span>
+          </button>
+          <button onclick="switchView(&#39;timeline&#39;)" class="px-4 py-3 rounded-full border border-gold/35 text-gold-light text-xs font-semibold hover:bg-gold/10 transition">
+            View Era
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SPA VIEW 3: EGYPT THROUGH TIME ==================== -->
+  <section id="view-timeline" class="spa-view hidden max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 space-y-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-gold/20 pb-5">
+      <div>
+        <div class="flex items-center gap-2 text-gold text-xs font-semibold uppercase tracking-widest mb-1">
+          <i data-lucide="landmark" class="w-4 h-4"></i>
+          <span>Relational History Engine</span>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-ivory" data-i18n="timelinePageTitle">Egypt Through Time</h1>
+      </div>
+      <p class="text-xs sm:text-sm text-sand max-w-md">
+        Select a historical era below to dynamically load its narrative, key milestones, and linked monuments.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" id="eraTabsContainer"></div>
+
+    <div class="rounded-3xl bg-[#150e09] gold-border overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-5 relative min-h-[260px]">
+          <img id="eraBannerImg" src alt class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#150e09] via-[#150e09]/35 to-transparent"></div>
+        </div>
+        <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <span id="eraBannerPeriod" class="px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-xs font-bold text-gold-light"></span>
+            <h2 id="eraBannerTitle" class="font-serif text-3xl sm:text-4xl font-bold text-ivory mt-3"></h2>
+            <p id="eraBannerStory" class="mt-3 text-sm text-sand leading-relaxed"></p>
+            <div class="mt-5">
+              <span class="text-[11px] uppercase tracking-wider text-gold font-semibold">Key Historical Milestones</span>
+              <div id="eraMilestonesList" class="mt-2 flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-gold/15 flex items-center justify-between">
+            <button id="eraAudioGuideBtn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gold text-obsidian font-bold text-xs hover:brightness-110 transition">
+              <i data-lucide="volume-2" class="w-4 h-4"></i>
+              <span data-i18n="listenEraStory">Listen to Era Summary</span>
+            </button>
+            <span class="text-xs text-sand">Linked Monuments Below ↓</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="font-serif text-2xl font-bold text-ivory mb-4">Monuments &amp; Sites From This Era</h3>
+      <div id="eraLinkedPlacesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SPA VIEW 4: CULTURE & HERITAGE ==================== -->
+  <section id="view-culture" class="spa-view hidden max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 space-y-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-gold/20 pb-5">
+      <div>
+        <div class="flex items-center gap-2 text-gold text-xs font-semibold uppercase tracking-widest mb-1">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>Living Egyptian Traditions</span>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-ivory" data-i18n="culturePageTitle">Culture &amp; Living Heritage</h1>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button onclick="filterCulture(&#39;all&#39;, this)" class="culture-tab active px-3.5 py-1.5 rounded-full bg-gold text-obsidian text-xs font-bold">All Traditions</button>
+        <button onclick="filterCulture(&#39;arts&#39;, this)" class="culture-tab px-3.5 py-1.5 rounded-full bg-[#18100b] border border-gold/30 text-ivory text-xs font-medium">Tahteeb &amp; Music</button>
+        <button onclick="filterCulture(&#39;food&#39;, this)" class="culture-tab px-3.5 py-1.5 rounded-full bg-[#18100b] border border-gold/30 text-ivory text-xs font-medium">Egyptian Cuisine</button>
+        <button onclick="filterCulture(&#39;crafts&#39;, this)" class="culture-tab px-3.5 py-1.5 rounded-full bg-[#18100b] border border-gold/30 text-ivory text-xs font-medium">Handicrafts &amp; Hospitality</button>
+      </div>
+    </div>
+
+    <div id="cultureCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- ==================== SPA VIEW 5: AI VISION SCANNER ==================== -->
+  <section id="view-vision" class="spa-view hidden max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 space-y-8">
+    <div class="border-b border-gold/20 pb-5">
+      <div class="flex items-center gap-2 text-teal-300 text-xs font-semibold uppercase tracking-widest mb-1">
+        <i data-lucide="scan-face" class="w-4 h-4"></i>
+        <span>Computer Vision &amp; Museum Companion</span>
+      </div>
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-ivory" data-i18n="visionPageTitle">AI Artifact Vision</h1>
+      <p class="text-sm text-sand mt-1">Snap or upload a photo of any statue, relief, or artifact—or test with sample museum pieces below.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-6 space-y-4">
+        <div class="relative rounded-3xl overflow-hidden bg-[#120b07] border-2 border-gold/35 aspect-[4/3] flex items-center justify-center">
+          <img id="visionPreviewImg" src="images/image_9.png" alt="Queen Nefertiti Bust" onerror="handleImgError(this, &#39;Queen Nefertiti Bust&#39;)" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0b0705]/80 via-transparent to-[#0b0705]/40"></div>
+
+          <div class="absolute inset-6 pointer-events-none">
+            <div class="scanner-corner top-0 left-0 border-t-2 border-l-2 rounded-tl-lg"></div>
+            <div class="scanner-corner top-0 right-0 border-t-2 border-r-2 rounded-tr-lg"></div>
+            <div class="scanner-corner bottom-0 left-0 border-b-2 border-l-2 rounded-bl-lg"></div>
+            <div class="scanner-corner bottom-0 right-0 border-b-2 border-r-2 rounded-br-lg"></div>
+            <div id="visionLaserLine" class="scan-laser absolute left-2 right-2 h-[2px] bg-gradient-to-r from-transparent via-teal-300 to-transparent shadow-[0_0_15px_#5eead4]"></div>
+          </div>
+
+          <div id="visionStatusBadge" class="absolute bottom-4 left-4 right-4 flex items-center justify-between px-4 py-2.5 rounded-2xl bg-obsidian/85 backdrop-blur-md border border-teal-400/35">
+            <span class="text-xs font-mono text-teal-300 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-teal-400 animate-ping"></span>
+              AI VISION READY • 98.4% CONFIDENCE
+            </span>
+            <label class="cursor-pointer px-3 py-1 rounded-full bg-gold text-obsidian text-xs font-bold hover:brightness-110 transition">
+              Upload Photo
+              <input type="file" accept="image/*" onchange="handleArtifactUpload(event)" class="hidden">
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <span class="block text-xs font-semibold uppercase tracking-wider text-gold mb-2.5">Or Try Sample Museum Artifacts:</span>
+          <div class="grid grid-cols-3 gap-3">
+            <button onclick="scanSampleArtifact(0)" class="p-2.5 rounded-2xl bg-[#18100b] border border-gold/30 hover:border-gold text-start transition">
+              <img src="images/image_9.png" alt="Queen Nefertiti Bust" onerror="handleImgError(this, &#39;Nefertiti Bust&#39;)" class="w-full h-16 object-cover rounded-xl mb-2">
+              <span class="block text-xs font-bold text-ivory truncate">Royal Bust</span>
+              <span class="block text-[10px] text-sand">New Kingdom</span>
+            </button>
+            <button onclick="scanSampleArtifact(1)" class="p-2.5 rounded-2xl bg-[#18100b] border border-gold/30 hover:border-gold text-start transition">
+              <img src="images/image_10.png" alt="Colossus of Ramses II" onerror="handleImgError(this, &#39;Ramses II&#39;)" class="w-full h-16 object-cover rounded-xl mb-2">
+              <span class="block text-xs font-bold text-ivory truncate">Colossus of Ramses</span>
+              <span class="block text-[10px] text-sand">19th Dynasty</span>
+            </button>
+            <button onclick="scanSampleArtifact(2)" class="p-2.5 rounded-2xl bg-[#18100b] border border-gold/30 hover:border-gold text-start transition">
+              <img src="images/image_2.png" alt="Karnak Hieroglyphic Reliefs" onerror="handleImgError(this, &#39;Karnak Reliefs&#39;)" class="w-full h-16 object-cover rounded-xl mb-2">
+              <span class="block text-xs font-bold text-ivory truncate">Karnak Reliefs</span>
+              <span class="block text-[10px] text-sand">18th Dynasty</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 rounded-3xl bg-[#150e09] gold-border p-6 sm:p-8 space-y-5">
+        <div class="flex items-center justify-between">
+          <span class="px-3 py-1 rounded-full bg-teal-400/15 border border-teal-400/40 text-xs font-semibold text-teal-300">
+            Identified Artifact Report
+          </span>
+          <span id="aiConfidenceScore" class="text-xs font-mono text-gold-light">Match: 98.7%</span>
+        </div>
+
+        <div>
+          <h2 id="aiArtifactName" class="font-serif text-3xl font-bold text-ivory">Queen Nefertiti Bust</h2>
+          <p id="aiArtifactEra" class="text-xs font-semibold text-gold mt-1">18th Dynasty • Amarna Period (c. 1345 BC)</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-2xl bg-[#1e140d] border border-gold/20">
+            <span class="block text-[10px] uppercase tracking-wider text-sand">Origin / Discovery</span>
+            <span id="aiArtifactOrigin" class="text-xs font-semibold text-ivory mt-1 block">Tell el-Amarna, Minya</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#1e140d] border border-gold/20">
+            <span class="block text-[10px] uppercase tracking-wider text-sand">Material &amp; Craft</span>
+            <span id="aiArtifactMaterial" class="text-xs font-semibold text-ivory mt-1 block">Limestone &amp; Painted Stucco</span>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-gold-light mb-1.5">Historical Context</h4>
+          <p id="aiArtifactSummary" class="text-sm text-sand leading-relaxed"></p>
+        </div>
+
+        <div class="pt-3 border-t border-gold/20 flex flex-wrap items-center gap-3">
+          <button id="aiArtifactAudioBtn" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-[#e6b86a] to-[#c49245] text-obsidian font-bold text-xs hover:brightness-110 transition">
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+            <span>Listen via Audio Guide</span>
+          </button>
+          <button onclick="toggleChatDrawer()" class="inline-flex items-center gap-2 px-4 py-3 rounded-full border border-gold/35 text-gold-light text-xs font-semibold hover:bg-gold/10 transition">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Ask Follow-up Question</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SPA VIEW 6: PERSONALIZED RECOMMENDATIONS ==================== -->
+  <section id="view-foryou" class="spa-view hidden max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 space-y-8">
+    <div class="border-b border-gold/20 pb-5">
+      <div class="flex items-center gap-2 text-gold text-xs font-semibold uppercase tracking-widest mb-1">
+        <i data-lucide="compass" class="w-4 h-4"></i>
+        <span>Smart Itinerary Engine</span>
+      </div>
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-ivory" data-i18n="forYouTitle">Personalized Egypt Recommendations</h1>
+      <p class="text-sm text-sand mt-1">Customize your preferences below and we’ll curate the highest-matching Egyptian experiences for you.</p>
+    </div>
+
+    <div class="rounded-3xl bg-[#150e09] gold-border p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-gold-light mb-2.5">1. Your Travel Vibe</label>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setPref(&#39;vibe&#39;, &#39;history&#39;, this)" class="pref-vibe active px-3.5 py-2 rounded-xl bg-gold text-obsidian text-xs font-bold">History Buff</button>
+          <button onclick="setPref(&#39;vibe&#39;, &#39;culture&#39;, this)" class="pref-vibe px-3.5 py-2 rounded-xl bg-[#1e140d] border border-gold/25 text-ivory text-xs">Foodie &amp; Culture</button>
+          <button onclick="setPref(&#39;vibe&#39;, &#39;adventure&#39;, this)" class="pref-vibe px-3.5 py-2 rounded-xl bg-[#1e140d] border border-gold/25 text-ivory text-xs">Adventure &amp; Nile</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-gold-light mb-2.5">2. Preferred Pace</label>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setPref(&#39;pace&#39;, &#39;relaxed&#39;, this)" class="pref-pace active px-3.5 py-2 rounded-xl bg-gold text-obsidian text-xs font-bold">Relaxed &amp; Scenic</button>
+          <button onclick="setPref(&#39;pace&#39;, &#39;packed&#39;, this)" class="pref-pace px-3.5 py-2 rounded-xl bg-[#1e140d] border border-gold/25 text-ivory text-xs">Action-Packed</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-gold-light mb-2.5">3. Traveling With</label>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setPref(&#39;companion&#39;, &#39;solo&#39;, this)" class="pref-comp active px-3.5 py-2 rounded-xl bg-gold text-obsidian text-xs font-bold">Solo</button>
+          <button onclick="setPref(&#39;companion&#39;, &#39;friends&#39;, this)" class="pref-comp px-3.5 py-2 rounded-xl bg-[#1e140d] border border-gold/25 text-ivory text-xs">Friends</button>
+          <button onclick="setPref(&#39;companion&#39;, &#39;family&#39;, this)" class="pref-comp px-3.5 py-2 rounded-xl bg-[#1e140d] border border-gold/25 text-ivory text-xs">Family</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="recommendationsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- ==================== GLOBAL AUDIO GUIDE BAR ==================== -->
+  <div id="audioGuideBar" class="hidden fixed bottom-0 left-0 right-0 z-50 bg-[#120b07]/95 backdrop-blur-xl border-t border-gold/40 px-4 sm:px-8 py-3 shadow-[0_-10px_40px_rgba(0,0,0,0.85)]">
+    <div class="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3 w-full sm:w-auto">
+        <button onclick="toggleAudioPlay()" id="audioPlayPauseBtn" class="w-10 h-10 shrink-0 rounded-full bg-gold text-obsidian flex items-center justify-center hover:brightness-110 transition">
+          <i data-lucide="pause" class="w-4 h-4 fill-current"></i>
+        </button>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-gold/20 text-gold-light text-[10px] font-bold uppercase">Audio Guide</span>
+            <span id="audioLangBadge" class="text-[10px] text-teal-300 font-semibold">EN Voice</span>
+          </div>
+          <h4 id="audioTrackTitle" class="font-serif text-sm sm:text-base font-bold text-ivory truncate">Welcome to Digital Egypt</h4>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 w-full sm:w-1/2">
+        <div id="audioWaveform" class="flex items-end gap-1 h-6 shrink-0">
+          <span class="wave-bar w-1 h-4 bg-gold rounded-full" style="animation-delay:0.0s"></span>
+          <span class="wave-bar w-1 h-6 bg-gold-light rounded-full" style="animation-delay:0.15s"></span>
+          <span class="wave-bar w-1 h-3 bg-gold rounded-full" style="animation-delay:0.3s"></span>
+          <span class="wave-bar w-1 h-5 bg-gold-light rounded-full" style="animation-delay:0.45s"></span>
+          <span class="wave-bar w-1 h-4 bg-gold rounded-full" style="animation-delay:0.2s"></span>
+        </div>
+        <div class="flex-1 h-1.5 bg-[#2a1c13] rounded-full overflow-hidden">
+          <div id="audioProgressFill" class="h-full bg-gradient-to-r from-gold to-gold-light w-1/3 transition-all duration-300"></div>
+        </div>
+        <span id="audioTimeText" class="text-[11px] font-mono text-sand">00:42 / 02:15</span>
+      </div>
+
+      <div class="flex items-center gap-2 self-end sm:self-auto">
+        <button onclick="cycleAudioSpeed(this)" class="px-2.5 py-1 rounded-lg bg-[#1e140d] border border-gold/30 text-[11px] font-bold text-gold-light">1.0x</button>
+        <button onclick="closeAudioGuide()" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-sand hover:text-ivory">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING "ASK EGYPT" CHATBOT ==================== -->
+  <div id="floatingChatTrigger" class="fixed bottom-6 right-6 z-40 flex flex-col items-end transition-all">
+    <button onclick="toggleChatDrawer()" class="mb-1.5 px-3 py-1 rounded-full bg-[#1b120c] border border-gold/45 text-[11px] font-bold text-gold-light shadow-lg">
+      Ask Egypt 💬
+    </button>
+    <button onclick="toggleChatDrawer()" aria-label="Open Ask Egypt Chatbot" class="w-13 h-13 p-3.5 rounded-full bg-gradient-to-br from-[#f0c980] via-[#d4a359] to-[#9e7232] text-obsidian shadow-[0_8px_30px_rgba(212,163,89,0.5)] hover:scale-105 transition flex items-center justify-center">
+      <i data-lucide="message-circle" class="w-6 h-6 stroke-[2.2]"></i>
+    </button>
+  </div>
+
+  <div id="chatDrawer" class="hidden fixed bottom-24 right-4 sm:right-6 z-50 w-[340px] sm:w-[390px] rounded-3xl bg-[#160e09]/95 backdrop-blur-xl border border-gold/45 shadow-2xl overflow-hidden">
+    <div class="p-4 bg-gradient-to-r from-[#26180f] to-[#170f0a] border-b border-gold/25 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-full bg-gold/20 border border-gold/50 flex items-center justify-center text-gold-light">
+          <i data-lucide="bot" class="w-5 h-5"></i>
+        </span>
+        <div>
+          <h4 class="font-serif text-base font-bold text-ivory">Ask Egypt AI</h4>
+          <span class="text-[11px] text-emerald-400 flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Verified Heritage Sources
+          </span>
+        </div>
+      </div>
+      <button onclick="toggleChatDrawer()" class="text-sand hover:text-ivory"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+
+    <div id="chatMessagesBox" class="p-4 h-64 overflow-y-auto space-y-3 text-xs">
+      <div class="p-3 rounded-2xl rounded-tl-none bg-[#22160f] border border-gold/20 text-ivory/95 leading-relaxed">
+        أهلاً بيك! Welcome to <strong>Ask Egypt</strong>. Ask me anything about Egyptian monuments, local food, or cultural etiquette!
+      </div>
+    </div>
+
+    <div class="px-3 pb-2 flex items-center gap-1.5 overflow-x-auto">
+      <button onclick="askSuggested(&#39;Best time to visit Giza Pyramids?&#39;)" class="shrink-0 px-2.5 py-1 rounded-full bg-gold/10 border border-gold/30 text-[10px] text-gold-light hover:bg-gold/20">Best time for Giza?</button>
+      <button onclick="askSuggested(&#39;What is Koshary?&#39;)" class="shrink-0 px-2.5 py-1 rounded-full bg-gold/10 border border-gold/30 text-[10px] text-gold-light hover:bg-gold/20">What is Koshary?</button>
+      <button onclick="askSuggested(&#39;Tell me about Tahteeb&#39;)" class="shrink-0 px-2.5 py-1 rounded-full bg-gold/10 border border-gold/30 text-[10px] text-gold-light hover:bg-gold/20">What is Tahteeb?</button>
+    </div>
+
+    <form onsubmit="handleChatSubmit(event)" class="p-3 border-t border-gold/20 flex items-center gap-2 bg-[#110a07]">
+      <input id="chatUserInput" type="text" placeholder="Ask about Luxor, food, history..." class="flex-1 bg-[#1c120c] border border-gold/25 rounded-full px-3.5 py-2 text-xs text-ivory placeholder-sand/60 focus:outline-none focus:border-gold">
+      <button type="submit" class="w-8 h-8 rounded-full bg-gold text-obsidian flex items-center justify-center hover:brightness-110 transition">
+        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+      </button>
+    </form>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+  <div id="utilityModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-md w-full rounded-3xl bg-[#160e09] border border-gold/40 p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="utilityModalTitle" class="font-serif text-2xl font-bold text-ivory">Search Egypt</h3>
+        <button onclick="closeUtilityModal()" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-sand hover:text-ivory"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="utilityModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  
+  <section id="view-about" class="spa-view hidden max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 space-y-8">
+    <div class="gold-card rounded-3xl p-6 sm:p-10 text-center">
+      <h1 class="font-cinzel text-4xl sm:text-5xl text-gold-light">AMUN</h1>
+      <p class="font-serif text-xl sm:text-2xl text-ivory mt-2">Your Complete Travel Companion, Wherever You Go.</p>
+      <p class="text-sm text-sand mt-3 max-w-xl mx-auto">AMUN helps you explore Egypt, understand its history and culture, and find local experiences, all in one place.</p>
+      <span class="inline-block mt-4 px-3 py-1 rounded-full border border-gold/40 text-xs text-gold-light">Graduation project · Prototype</span>
+    </div>
+    <div><h2 class="font-serif text-3xl font-bold text-ivory">Why AMUN</h2><div id="aboutWhy" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4"></div></div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="gold-card rounded-2xl p-5"><h3 class="font-serif text-2xl text-gold-light">Mission</h3><p class="text-sm text-sand mt-2">Make travel discovery more connected, informative and easy by bringing places, culture, AI help and local experiences into one platform.</p></div>
+      <div class="gold-card rounded-2xl p-5"><h3 class="font-serif text-2xl text-gold-light">Vision</h3><p class="text-sm text-sand mt-2">A trusted travel companion for countries around the world, starting with a complete Egypt experience.</p></div>
+    </div>
+    <div>
+      <h2 class="font-serif text-3xl font-bold text-ivory">Meet the team</h2>
+      <div class="gold-card rounded-3xl p-5 sm:p-7 mt-4 flex flex-col sm:flex-row gap-5 items-center sm:items-start">
+        <img src="data:image/jpeg;base64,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" alt="Abdelrahman Ouda" class="w-36 h-36 rounded-2xl object-cover border-2 border-gold/60 shadow-[0_0_24px_rgba(212,163,89,.35)] shrink-0">
+        <div class="text-center sm:text-start">
+          <h3 class="font-serif text-3xl font-bold text-ivory">Abdelrahman Ouda</h3>
+          <p class="text-sm font-semibold text-gold mt-1">Founder &amp; Team Leader</p>
+          <p class="text-xs text-sand">AI/ML Engineer · Product &amp; UI/UX Lead</p>
+          <p class="text-sm text-sand mt-2">Leads AMUN's vision, AI and design.</p>
+          <div class="flex flex-wrap justify-center sm:justify-start gap-2 mt-4">
+            <a href="mailto:oudacs@gmail.com" class="px-4 py-2 rounded-full border border-gold/45 text-gold-light text-xs font-semibold">Email</a>
+            <a href="https://www.linkedin.com/in/ouda2/" target="_blank" rel="noopener" class="px-4 py-2 rounded-full border border-gold/45 text-gold-light text-xs font-semibold">LinkedIn</a>
+            <a href="https://wa.me/201063406867" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-[#25d366] text-obsidian text-xs font-bold">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+      <div id="aboutTeam" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4"></div>
+    </div>
+    <details class="gold-card rounded-2xl p-5"><summary class="cursor-pointer font-serif text-xl text-gold-light">What AMUN is not</summary><ul class="text-sm text-sand mt-3 space-y-1.5 list-disc ps-5"><li>No hotel or transport booking for now.</li><li>Not a replacement for official authorities, museums or professional guides.</li><li>The AI can't identify every artifact and can make mistakes.</li><li>No guaranteed live opening hours or prices.</li></ul></details>
+    <div><h2 class="font-serif text-3xl font-bold text-ivory">FAQ</h2><div id="aboutFaq" class="space-y-3 mt-4"></div></div>
+    <div class="gold-card rounded-3xl p-5 sm:p-7">
+      <h2 class="font-serif text-3xl font-bold text-ivory">Contact</h2>
+      <div class="grid sm:grid-cols-2 gap-3 mt-4 text-sm">
+        <a href="mailto:oudacs@gmail.com" class="px-4 py-3 rounded-xl border border-gold/25 text-ivory">oudacs@gmail.com</a>
+        <a href="tel:+201063406867" class="px-4 py-3 rounded-xl border border-gold/25 text-ivory">+20 106 340 6867</a>
+        <a href="https://wa.me/201063406867" target="_blank" rel="noopener" class="px-4 py-3 rounded-xl bg-[#25d366] text-obsidian font-bold text-center">Chat on WhatsApp</a>
+        <a href="https://www.linkedin.com/in/ouda2/" target="_blank" rel="noopener" class="px-4 py-3 rounded-xl border border-gold/25 text-ivory">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="view-museums" class="spa-view hidden max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 space-y-8">
+    <div><h1 class="font-serif text-4xl font-bold text-ivory">Museums &amp; Artifacts</h1><p class="text-sm text-sand mt-1">See where the treasures live and what they mean.</p></div>
+    <div><h2 class="font-serif text-2xl text-gold-light mb-3">Museums</h2><div id="museumGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div></div>
+    <div><h2 class="font-serif text-2xl text-gold-light mb-3">Famous artifacts</h2><div id="artifactGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div></div>
+  </section>
+  <section id="view-trips" class="spa-view hidden max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 space-y-8">
+    <div><h1 class="font-serif text-4xl font-bold text-ivory">Trips &amp; Experiences</h1><p class="text-sm text-sand mt-1">Find a tour, then send the provider a request. AMUN does not take payments.</p></div>
+    <div id="tripGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </section>
+  <nav class="tabbar" aria-label="Main">
+    <button onclick="switchView('home')"><i data-lucide="home" class="w-5 h-5"></i>Home</button>
+    <button onclick="switchView('map')"><i data-lucide="map" class="w-5 h-5"></i>Map</button>
+    <button class="mid" onclick="switchView('vision')"><i data-lucide="scan-face" class="w-5 h-5"></i>Scan</button>
+    <button onclick="toggleChatDrawer()"><i data-lucide="message-circle" class="w-5 h-5"></i>Ask AMUN</button>
+    <button onclick="switchView('about')"><i data-lucide="info" class="w-5 h-5"></i>About</button>
+  </nav>
+
+  <footer class="mt-16 border-t border-gold/20 bg-[#090604]">
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sand/75">
+      <div class="flex items-center gap-2.5">
+        <span class="font-serif text-base font-bold text-ivory">AMUN</span>
+        <span>• Your Complete Travel Companion</span>
+      </div>
+      <p class="font-serif italic text-lg text-gold-light">Egypt... Forever</p><p class="text-[11px] text-sand/60">Images: Wikipedia / Wikimedia Commons, under their own licenses.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== APPLICATION DATA & LOGIC ==================== -->
+  <script data-stitch-original-script="254a49af4f15a8c8===../../images/hero_giza_sunset.jpg|||839f54851c74d62e===../../images/landmark_gem.jpg|||58018a17751a8afd===../../images/era_islamic_cairo.jpg|||21c4930e60adcaa2===../../images/landmark_karnak.jpg|||de7c516efd4a6d8f===../../images/landmark_alexandria.jpg|||cc18015d9840fd23===../../images/landmark_aswan_nubian.jpg|||254a49af4f15a8c8===../../images/hero_giza_sunset.jpg|||1e244671959d91f4===../../images/era_greco_roman_egypt.jpg|||58018a17751a8afd===../../images/era_islamic_cairo.jpg|||27a364ce889315d4===../../images/era_modern_egypt.jpg|||398361fdefcba390===../../images/culture_tahteeb.jpg|||134d24c64bc1bb3b===../../images/culture_music_oud.jpg|||b4d2b76e65c9dc84===../../images/culture_koshary.jpg|||6c3d0050f7ee369b===../../images/culture_khayamiya.jpg|||6edfdfbe1b0edd42===../../images/culture_papyrus.jpg|||c52b92b6bb068ac4===../../images/culture_ahwa.jpg|||1100ee344b5cd98f===../../images/artifact_nefertiti.jpg|||760e15de308376a8===../../images/artifact_ramses.jpg|||21c4930e60adcaa2===../../images/landmark_karnak.jpg|||839f54851c74d62e===../../images/landmark_gem.jpg|||b4d2b76e65c9dc84===../../images/culture_koshary.jpg|||cc18015d9840fd23===../../images/landmark_aswan_nubian.jpg|||21c4930e60adcaa2===../../images/landmark_karnak.jpg|||de7c516efd4a6d8f===../../images/landmark_alexandria.jpg|||58018a17751a8afd===../../images/era_islamic_cairo.jpg|||254a49af4f15a8c8===../../images/hero_giza_sunset.jpg|||800de63f43de5a55===../../images/ai_vision_artifact.jpg|||1e244671959d91f4===../../images/era_greco_roman_egypt.jpg|||839f54851c74d62e===../../images/landmark_gem.jpg|||21c4930e60adcaa2===../../images/landmark_karnak.jpg|||1100ee344b5cd98f===../../images/artifact_nefertiti.jpg|||58018a17751a8afd===../../images/era_islamic_cairo.jpg|||cc18015d9840fd23===../../images/landmark_aswan_nubian.jpg|||b4d2b76e65c9dc84===../../images/culture_koshary.jpg">
+    function buildFallbackSvg(label) {
+      const safe = String(label || 'Egypt Heritage').replace(/[<>&"]/g, '');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#24160d"/><stop offset="100%" stop-color="#0d0805"/></linearGradient></defs>
+        <rect width="800" height="500" fill="url(#g)"/>
+        <rect x="24" y="24" width="752" height="452" rx="24" fill="none" stroke="#d4a359" stroke-opacity="0.45" stroke-width="2"/>
+        <text x="400" y="220" text-anchor="middle" fill="#d4a359" font-size="18" letter-spacing="5" font-family="sans-serif">DIGITAL EGYPT COMPANION</text>
+        <text x="400" y="275" text-anchor="middle" fill="#f6efe6" font-size="34" font-weight="bold" font-family="serif">${safe}</text>
+      </svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    function handleImgError(imgEl, label) {
+      if (imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = '1';
+      imgEl.src = buildFallbackSvg(label || imgEl.alt);
+    }
+
+    const i18n = {
+      en: {
+        brandTitle: "AMUN", brandSub: "Travel Companion", navAbout: "About", navHome: "Home", navMap: "Interactive Map",
+        navTimeline: "Egypt Through Time", navCulture: "Culture & Heritage", navVision: "AI Vision",
+        navForYou: "For You", btnLogin: "Login", heroEyebrow: "Discover • Explore • Experience",
+        heroTitle: "Digital Egypt<br/>Companion", heroSubtitle: "Your intelligent guide to the land of pharaohs, where history comes to life...",
+        ctaExplore: "Explore Egypt", ctaVideo: "Watch Video", ctaAudioIntro: "Audio Intro",
+        poeticLine1: "Egypt...", poeticLine2: "A timeless journey", secExploreTag: "Explore Egypt",
+        secExploreTitle: "Discover Our<br/>Amazing World", secExploreDesc: "From ancient wonders to vibrant culture, explore the best of Egypt.",
+        btnStartExploring: "Start Exploring", cardPlacesTitle: "Tourist Places", cardPlacesSub: "Discover iconic destinations",
+        cardErasTitle: "Historical Eras", cardErasSub: "Travel through 5,000 years", cardCultureTitle: "Culture & Heritage",
+        cardCultureSub: "Tahteeb, music, food & crafts", cardVisionTitle: "AI Vision", cardVisionSub: "Scan & identify artifacts",
+        secTimelineTag: "Journey Through Time", secTimelineTitle: "Interactive Timeline", btnExploreTimeline: "Open Full Timeline",
+        bentoAskTitle: "Ask Egypt", bentoAskDesc: "Your AI assistant for verified Egyptian history & travel tips.",
+        btnChatNow: "Chat Now", bentoMapTitle: "Interactive Map", bentoMapDesc: "Filter monuments, museums & cultural spots across Egypt.",
+        btnExploreMap: "Explore Map", bentoRecTitle: "Personalized For You", bentoRecDesc: "Take a 3-step quiz to match places with your travel vibe.",
+        btnGetSuggestions: "Get Suggestions", mapEyebrow: "Spatial Heritage Explorer", mapTitle: "Interactive Map of Egypt",
+        listenAudioGuide: "Listen via Audio Guide", timelinePageTitle: "Egypt Through Time", listenEraStory: "Listen to Era Summary",
+        culturePageTitle: "Culture & Living Heritage", visionPageTitle: "AI Artifact Vision", forYouTitle: "Personalized Egypt Recommendations",
+        galleryEyebrow: "Curated Visual Archive", galleryTitle: "Heritage Image Gallery Preview",
+        galleryDesc: "Preview authentic Egyptian monuments, museum artifacts, Greco-Roman & Islamic landmarks, and living traditions—click any frame to inspect."
+      },
+      ar: {
+        brandTitle: "أمون", brandSub: "رفيقك في السفر", navAbout: "عن أمون", navHome: "الرئيسية", navMap: "الخريطة التفاعلية",
+        navTimeline: "مصر عبر العصور", navCulture: "الثقافة والتراث", navVision: "عدسة الذكاء الاصطناعي",
+        navForYou: "مقترحات ليك", btnLogin: "دخول", heroEyebrow: "اكتشف • استكشف • عيش التجربة",
+        heroTitle: "رفيق مصر<br/>الرقمي", heroSubtitle: "دليلك الذكي لأرض الفراعنة والتراث الحي، حيث ينبض التاريخ بالحياة...",
+        ctaExplore: "استكشف مصر", ctaVideo: "شاهد الفيديو", ctaAudioIntro: "مقدمة صوتية",
+        poeticLine1: "مصر...", poeticLine2: "رحلة عبر الزمن", secExploreTag: "استكشف مصر",
+        secExploreTitle: "اكتشف عالمنا<br/>المبهر", secExploreDesc: "من عجائب الحضارة القديمة للثقافة الشعبية الأصيلة، عيش أحلى تجربة في مصر.",
+        btnStartExploring: "ابدأ الرحلة", cardPlacesTitle: "الأماكن السياحية", cardPlacesSub: "اكتشف أشهر المعالم",
+        cardErasTitle: "العصور التاريخية", cardErasSub: "سافر عبر ٥٠٠٠ سنة", cardCultureTitle: "الثقافة والتراث",
+        cardCultureSub: "التحطيب، المزيكا، والأكل المصري", cardVisionTitle: "AI Vision", cardVisionSub: "صوّر أي أثر واعرف قصته",
+        secTimelineTag: "رحلة عبر الزمن", secTimelineTitle: "الخط الزمني التفاعلي", btnExploreTimeline: "استكشف كل العصور",
+        bentoAskTitle: "اسأل مصر", bentoAskDesc: "مساعدك الذكي للإجابة على أي سؤال عن مصر من مصادر موثوقة.",
+        btnChatNow: "ابدأ المحادثة", bentoMapTitle: "الخريطة التفاعلية", bentoMapDesc: "فلتر المتاحف والمعابد والأماكن التراثية على الخريطة.",
+        btnExploreMap: "افتح الخريطة", bentoRecTitle: "مقترحات على مزاجك", bentoRecDesc: "جاوب على ٣ أسئلة بسيطة وهنرشحلك أنسب الأماكن ليك.",
+        btnGetSuggestions: "اعرض الترشيحات", mapEyebrow: "مستكشف المواقع الأثرية", mapTitle: "خريطة مصر التفاعلية",
+        listenAudioGuide: "اسمع الدليل الصوتي", timelinePageTitle: "مصر عبر العصور", listenEraStory: "اسمع ملخص العصر",
+        culturePageTitle: "الثقافة والتراث المصري", visionPageTitle: "التعرف على الآثار بالذكاء الاصطناعي", forYouTitle: "ترشيحات مخصصة لاهتماماتك",
+        galleryEyebrow: "أرشيف الصور التراثية", galleryTitle: "معرض صور التراث المصري",
+        galleryDesc: "استعرض صور المعالم المصرية، القطع الأثرية، العصر اليوناني الروماني والإسلامي، والتراث الحي—اضغط على أي صورة للمعاينة."
+      }
+    };
+
+    const landmarksData = [
+      {
+        id: "giza", title: "Pyramids of Giza & Great Sphinx", city: "Giza", era: "Ancient Egypt", eraId: "ancient", category: "ancient",
+        x: "49%", y: "28%",
+        img: "images/Pyramids.jpg",
+        desc: "The last surviving wonder of the ancient world, built over 4,500 years ago as eternal monuments for Pharaohs Khufu, Khafre, and Menkaure.",
+        tip: "Arrive at 7:30 AM for golden morning light and smaller crowds near the Sphinx terrace.",
+        audioAr: "أهرامات الجيزة وأبو الهول، آخر عجائب الدنيا السبع القديمة الباقية، اتبنت من أكتر من ٤٥٠٠ سنة."
+      },
+      {
+        id: "gem", title: "Grand Egyptian Museum (GEM)", city: "Giza", era: "Modern Egypt", eraId: "modern", category: "museum",
+        x: "44%", y: "31%",
+        img: "images/GEM.jpg",
+        desc: "The world's largest archaeological museum dedicated to a single civilization, housing the complete Tutankhamun treasure collection.",
+        tip: "Book afternoon slots to enjoy sunset views overlooking the Giza plateau from the Grand Staircase.",
+        audioAr: "المتحف المصري الكبير، أكبر متحف للآثار في العالم، وبيضم كنوز الملك توت عنخ آمون كاملة لأول مرة."
+      },
+      {
+        id: "muizz", title: "Al-Muizz Street & Khan El-Khalili", city: "Historic Cairo", era: "Islamic Era", eraId: "islamic", category: "islamic",
+        x: "54%", y: "26%",
+        img: "images/Al-Muizz.jpg",
+        desc: "An open-air museum of Fatimid and Mamluk architecture featuring illuminated mosques, madrasas, copper workshops, and historic coffeehouses.",
+        tip: "Visit after sunset when the medieval minarets glow with warm lanterns and mint tea is served.",
+        audioAr: "شارع المعز وخان الخليلي، متحف مفتوح للعمارة الإسلامية والمملوكية وأجمل قعدة شاي بالنعناع بالليل."
+      },
+      {
+        id: "karnak", title: "Karnak & Luxor Temples", city: "Luxor", era: "Ancient Egypt", eraId: "ancient", category: "ancient",
+        x: "55%", y: "58%",
+        img: "images/Karnak.jpg",
+        desc: "Connected by the 2.7 km Avenue of Sphinxes, Karnak's Great Hypostyle Hall features 134 towering papyrus columns.",
+        tip: "Walk the Avenue of Sphinxes at dusk when golden spotlights illuminate the ancient carvings.",
+        audioAr: "معابد الكرنك والأقصر، بيربطهم طريق الكباش التاريخي، وفيهم بهو الأعمدة العظيم."
+      },
+      {
+        id: "alexandria", title: "Bibliotheca Alexandrina & Qaitbay", city: "Alexandria", era: "Greco-Roman Era", eraId: "greco", category: "museum",
+        x: "36%", y: "17%",
+        img: "images/Qaitbay.jpg",
+        desc: "Where Mediterranean breeze meets Hellenistic heritage—built near the ancient Lighthouse of Alexandria.",
+        tip: "Stroll the Corniche before sunset and enjoy fresh seafood by the Eastern Harbor.",
+        audioAr: "مكتبة الإسكندرية وقلعة قايتباي، ملتقى الحضارة اليونانية والرومانية على شط البحر المتوسط."
+      },
+      {
+        id: "aswan", title: "Nubian Village & Philae Temple", city: "Aswan", era: "Culture & Heritage", eraId: "ancient", category: "culture",
+        x: "54%", y: "78%",
+        img: "images/Nubian.jpg",
+        desc: "Vibrant hand-painted Nubian homes along the Nile cataracts paired with the island sanctuary of Goddess Isis at Philae.",
+        tip: "Take a wooden felucca sailboat at sunset to hear traditional Nubian drumming.",
+        audioAr: "القرية النوبية ومعبد فيلة في أسوان، بيوت ملونة على النيل وكرم ضيافة نوبي أصيل."
+      }
+    ];
+
+    const erasCatalog = [
+      {
+        id: "ancient", name: "Ancient Egypt", period: "3100 – 30 BC",
+        img: "images/Pyramids.jpg",
+        story: "Spanning 30 dynasties along the fertile Nile Valley, Ancient Egypt pioneered monumental stone architecture, hieroglyphic writing, astronomy, and sacred art.",
+        milestones: ["Unification by King Narmer", "Giza Pyramid Complex", "Hatshepsut & Thutmose III", "Tutankhamun & Ramses II"],
+        audioAr: "مصر القديمة على مدار ٣٠ أسرة فرعونية أبهرت العالم بالأهرامات والمعابد والكتابة الهيروغليفية."
+      },
+      {
+        id: "greco", name: "Greco-Roman Era", period: "332 BC – 395 AD",
+        img: "images/Pompey's.jpg",
+        story: "Beginning with Alexander the Great and the Ptolemaic dynasty, Alexandria became the intellectual capital of the Mediterranean.",
+        milestones: ["Founding of Alexandria", "Great Library & Pharos Lighthouse", "Reign of Cleopatra VII", "Temple of Edfu & Philae"],
+        audioAr: "العصر اليوناني الروماني حول الإسكندرية لعاصمة العلم والفلسفة في البحر المتوسط."
+      },
+      {
+        id: "islamic", name: "Islamic Era", period: "641 – 1517 AD",
+        img: "images/Islamic.jpg",
+        story: "Cairo rose as the 'City of a Thousand Minarets', flourishing under the Fatimid, Ayyubid, and Mamluk eras.",
+        milestones: ["Al-Azhar Mosque Founded", "Saladin's Citadel", "Al-Muizz Mamluk Complexes", "Khan El-Khalili Guilds"],
+        audioAr: "العصر الإسلامي جعل القاهرة مدينة الألف مئذنة ومركز للفنون والعمارة المملوكية."
+      },
+      {
+        id: "modern", name: "Modern Egypt", period: "1805 – Present",
+        img: "images/Modern.jpg",
+        story: "A dynamic renaissance blending Belle Époque Downtown Cairo, the Suez Canal, cinema, and the Grand Egyptian Museum.",
+        milestones: ["Suez Canal Opening", "Cairo Opera & Cinema Golden Age", "Bibliotheca Alexandrina Revival", "Grand Egyptian Museum"],
+        audioAr: "مصر الحديثة تجمع بين عراقة وسط البلد والسينما والموسيقى والمشاريع الثقافية العملاقة."
+      }
+    ];
+
+    const cultureCatalog = [
+      {
+        category: "arts", tag: "Intangible Heritage", title: "Tahteeb (Stick Martial Art)", arabicName: "التحطيب الصعيدي",
+        img: "images/Tahteeb.jpg",
+        desc: "Originating in Pharaonic wall reliefs and celebrated in Upper Egypt, Tahteeb is a rhythmic folk art performed with bamboo sticks.",
+        audioAr: "التحطيب فن تراثي مصري أصيل من الصعيد، يجمع بين الشهامة والإيقاع على أنغام المزمار البلدي."
+      },
+      {
+        category: "arts", tag: "Traditional Music", title: "Oud, Mizmar & Simsimiyya", arabicName: "الموسيقى الشعبية والسمسمية",
+        img: "images/Oud.jpg",
+        desc: "From classical Cairo Maqam orchestras to the coastal Simsimiyya lyre of Port Said and Suez.",
+        audioAr: "من الطرب الأصيل في القاهرة للسمسمية في مدن القناة، الموسيقى المصرية روح بتحكي حكاية كل شارع."
+      },
+      {
+        category: "food", tag: "Egyptian Cuisine", title: "Koshary, Ful & Ta'ameya", arabicName: "الكشري والفول والطعمية",
+        img:"images/Koshary.jpg",
+        desc: "Egypt's beloved national dish Koshary layers lentils, rice, pasta, crispy onions, and spicy garlic-vinegar tomato sauce.",
+        audioAr: "الكشري المصري بالدقة والشطة، والفول والطعمية الصبح، تجربة أكل شعبية مستحيل تتنسي."
+      },
+      {
+        category: "crafts", tag: "Artisan Craft", title: "Khayamiya Tentmakers", arabicName: "فن الخيامية",
+        img: "images/Khayamiya.jpg",
+        desc: "Hand-stitched geometric textile applique practiced for centuries near Bab Zuweila in Old Cairo.",
+        audioAr: "فن الخيامية اليدوي في شارع الخيامية التاريخي، لوحات فنية متطرزة بإيد أمهر الحرفيين."
+      },
+      {
+        category: "crafts", tag: "Ancient Craft", title: "Papyrus & Alabaster Carving", arabicName: "صناعة البردي والألباستر",
+        img: "images/Papyrus.jpg",
+        desc: "Using Nile reed pressing methods invented 5,000 years ago, artisans in Giza and Luxor hand-paint papyrus scenes.",
+        audioAr: "صناعة ورق البردي بنفس الطريقة الفرعونية القديمة ونقش الألباستر في الأقصر."
+      },
+      {
+        category: "crafts", tag: "Social Custom", title: "Ahwa Baladi & Mint Tea", arabicName: "القهوة البلدي وكرم الضيافة",
+        img: "images/Ahwa.jpg",
+        desc: "Sitting at a historic Cairo Ahwa with hibiscus (Karkadeh) or mint tea opens warm conversations with locals.",
+        audioAr: "كرم الضيافة المصري وكوباية الشاي بالنعناع أو الكركديه على القهوة البلدي جزء أساسي من التجربة."
+      }
+    ];
+
+    const sampleArtifacts = [
+      {
+        name: "Queen Nefertiti Bust", era: "18th Dynasty • Amarna Period (c. 1345 BC)",
+        origin: "Tell el-Amarna, Minya", material: "Limestone & Painted Stucco", confidence: "98.7%",
+        img: "images/Queen_Nefertiti.jpg",
+        summary: "Sculpted by royal artist Thutmose, this iconic painted stucco-coated limestone bust depicts Nefertiti.",
+        audioAr: "تمثال الملكة نفرتيتي من عصر العمارنة، تحفة فنية نحتها الفنان تحتمس."
+      },
+      {
+        name: "Colossus of Pharaoh Ramses II", era: "19th Dynasty • New Kingdom (c. 1279 BC)",
+        origin: "Memphis / Grand Egyptian Museum", material: "Red Aswan Granite (83 Tons)", confidence: "97.9%",
+        img: "images/Ramses.jpg",
+        summary: "Standing 11 meters tall in the Grand Atrium, this monumental red granite statue honors Ramses the Great.",
+        audioAr: "تمثال الملك رمسيس الثاني الضخم من الجرانيت الأحمر."
+      },
+      {
+        name: "Karnak Hypostyle Hieroglyphic Reliefs", era: "18th–19th Dynasty • New Kingdom",
+        origin: "Karnak Temple Complex, Luxor", material: "Carved Nubian Sandstone", confidence: "96.5%",
+        img: "images/Karnak.jpg",
+        summary: "Sunk-relief inscriptions recording royal offerings to Amun-Ra and ceremonial festivals carved across columns.",
+        audioAr: "نقوش بهو الأعمدة في معبد الكرنك، بتحكي احتفالات المصريين القدماء."
+      }
+    ];
+
+    const recommendationsPool = [
+      {
+        title: "Sunrise at Giza + Grand Egyptian Museum", vibe: "history", pace: "packed", companion: "solo", match: "98%", duration: "Full Day",
+        img: "images/Sunrise.jpg",
+        desc: "Private morning walk around the Great Pyramid followed by Tutankhamun's galleries at GEM."
+      },
+      {
+        title: "Old Cairo Food & Al-Muizz Night Walk", vibe: "culture", pace: "relaxed", companion: "friends", match: "96%", duration: "Evening (4 hrs)",
+        img: "images/Koshary.jpg",
+        desc: "Taste authentic Koshary, explore copper workshops, and enjoy live Oud music in historic Cairo."
+      },
+      {
+        title: "Aswan Felucca Sail & Nubian Village", vibe: "adventure", pace: "relaxed", companion: "family", match: "97%", duration: "Half Day",
+        img: "images/Nubian.jpg",
+        desc: "Glide past Elephantine Island on a traditional sailboat and share hibiscus tea with a Nubian family."
+      },
+      {
+        title: "Luxor Valley of the Kings & Hot Air Balloon", vibe: "adventure", pace: "packed", companion: "friends", match: "95%", duration: "Full Day",
+        img: "images/Luxor_Valley.jpg",
+        desc: "Float over the West Bank temples at dawn before descending into royal painted tombs."
+      },
+      {
+        title: "Alexandria Mediterranean Heritage Trail", vibe: "culture", pace: "relaxed", companion: "family", match: "94%", duration: "Full Day",
+        img: "images/Alx.png",
+        desc: "Explore Bibliotheca Alexandrina, Qaitbay Citadel, and classic Alexandrian coastal cafes."
+      },
+      {
+        title: "Coptic & Islamic Cairo Architectural Walk", vibe: "history", pace: "relaxed", companion: "solo", match: "95%", duration: "Half Day",
+        img: "images/Islamic.jpg",
+        desc: "Trace 2,000 years of spiritual harmony from the Hanging Church to Ibn Tulun Mosque."
+      }
+    ];
+
+    let currentLang = 'en';
+    let currentView = 'home';
+    let activeLandmark = landmarksData[0];
+    let currentMapFilter = 'all';
+    let currentPrefs = { vibe: 'history', pace: 'relaxed', companion: 'solo' };
+    let audioPlaying = false;
+    let audioInterval = null;
+    let audioProgress = 25;
+
+    function switchView(viewName) {
+      currentView = viewName;
+      document.querySelectorAll('.spa-view').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        if (btn.dataset.nav === viewName) {
+          btn.classList.add('bg-gold/20', 'border', 'border-gold/50', 'text-gold-light', 'font-semibold');
+          btn.classList.remove('text-ivory/80');
+        } else {
+          btn.classList.remove('bg-gold/20', 'border', 'border-gold/50', 'text-gold-light', 'font-semibold');
+          btn.classList.add('text-ivory/80');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function toggleMobileDrawer() {
+      document.getElementById('mobileDrawer').classList.toggle('hidden');
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langToggleLabel').textContent = currentLang === 'en' ? 'EN | مصري' : 'مصري | EN';
+
+      const dict = i18n[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+
+      document.getElementById('audioLangBadge').textContent = currentLang === 'en' ? 'EN Voice' : 'صوت مصري';
+      renderCultureCards('all');
+      lucide.createIcons();
+    }
+
+    function previewHomeEra(idx) {
+      for (let i = 0; i < 4; i++) {
+        const ring = document.getElementById(`home-era-ring-${i}`);
+        if (i === idx) ring.classList.add('timeline-halo');
+        else ring.classList.remove('timeline-halo');
+      }
+      const era = erasCatalog[idx];
+      document.getElementById('homeEraPreviewText').innerHTML = `<strong class="text-gold-light">${era.name} (${era.period}):</strong> ${era.story}`;
+    }
+
+    function renderMap(filterCat = currentMapFilter) {
+      currentMapFilter = filterCat;
+      const pinsContainer = document.getElementById('mapPinsContainer');
+      const quickList = document.getElementById('mapQuickList');
+      pinsContainer.innerHTML = '';
+      quickList.innerHTML = '';
+
+      const filtered = filterCat === 'all' ? landmarksData : landmarksData.filter(l => l.category === filterCat);
+
+      filtered.forEach(item => {
+        const isSelected = activeLandmark && activeLandmark.id === item.id;
+        const pin = document.createElement('button');
+        pin.style.left = item.x;
+        pin.style.top = item.y;
+        pin.className = 'group absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center focus:outline-none z-20';
+        pin.onclick = () => selectMapLandmark(item.id);
+        pin.innerHTML = `
+          <span class="relative flex h-5 w-5 items-center justify-center">
+            <span class="pin-ripple absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3.5 w-3.5 ${isSelected ? 'bg-white ring-4 ring-gold scale-125' : 'bg-gold-light'} shadow-[0_0_12px_#f0c980]"></span>
+          </span>
+          <span class="mt-1 px-2 py-0.5 rounded-md text-[10px] font-bold whitespace-nowrap ${isSelected ? 'bg-gold text-obsidian' : 'bg-obsidian/85 text-ivory border border-gold/30'}">${item.city}</span>
+        `;
+        pinsContainer.appendChild(pin);
+
+        const pill = document.createElement('button');
+        pill.className = `shrink-0 px-3 py-1.5 rounded-full text-xs font-medium transition ${isSelected ? 'bg-gold text-obsidian font-bold' : 'bg-[#1c120c] text-sand border border-gold/25 hover:text-ivory'}`;
+        pill.textContent = item.title;
+        pill.onclick = () => selectMapLandmark(item.id);
+        quickList.appendChild(pill);
+      });
+
+      if (filtered.length > 0 && !filtered.some(f => f.id === activeLandmark.id)) {
+        selectMapLandmark(filtered[0].id);
+      } else {
+        updateMapDetailCard(activeLandmark);
+      }
+    }
+
+    function filterMapCategory(cat, btn) {
+      document.querySelectorAll('.map-cat-btn').forEach(b => {
+        b.classList.remove('bg-gold', 'text-obsidian', 'font-bold');
+        b.classList.add('bg-[#18100b]', 'border', 'border-gold/30', 'text-ivory');
+      });
+      btn.classList.add('bg-gold', 'text-obsidian', 'font-bold');
+      btn.classList.remove('bg-[#18100b]', 'border', 'border-gold/30', 'text-ivory');
+      renderMap(cat);
+    }
+
+    function selectMapLandmark(id) {
+      const found = landmarksData.find(l => l.id === id);
+      if (!found) return;
+      activeLandmark = found;
+      updateMapDetailCard(found);
+      renderMap(currentMapFilter);
+    }
+
+    function updateMapDetailCard(item) {
+      const img = document.getElementById('mapDetailImg');
+      delete img.dataset.fallbackApplied;
+      img.src = item.img;
+      img.alt = item.title;
+      img.onerror = () => handleImgError(img, item.title);
+
+      document.getElementById('mapDetailEra').textContent = item.era;
+      document.getElementById('mapDetailCity').textContent = item.city;
+      document.getElementById('mapDetailTitle').textContent = item.title;
+      document.getElementById('mapDetailDesc').textContent = item.desc;
+      document.getElementById('mapDetailTip').textContent = item.tip;
+      document.getElementById('mapAudioBtn').onclick = () => playAudioGuide(item.title, item.desc, item.audioAr);
+    }
+
+    function renderTimelinePage(selectedEraId = 'ancient') {
+      const tabsBox = document.getElementById('eraTabsContainer');
+      tabsBox.innerHTML = '';
+
+      erasCatalog.forEach(era => {
+        const active = era.id === selectedEraId;
+        const btn = document.createElement('button');
+        btn.onclick = () => renderTimelinePage(era.id);
+        btn.className = `p-4 rounded-2xl text-start transition border ${active ? 'bg-gradient-to-br from-[#2a1b10] to-[#170f0a] border-gold shadow-[0_0_25px_rgba(212,163,89,0.2)]' : 'bg-[#150e09] border-gold/20 hover:border-gold/50'}`;
+        btn.innerHTML = `
+          <span class="text-[11px] font-semibold ${active ? 'text-gold-light' : 'text-sand'}">${era.period}</span>
+          <h3 class="font-serif text-xl font-bold ${active ? 'text-ivory' : 'text-ivory/80'} mt-0.5">${era.name}</h3>
+        `;
+        tabsBox.appendChild(btn);
+      });
+
+      const currentEra = erasCatalog.find(e => e.id === selectedEraId) || erasCatalog[0];
+      const bannerImg = document.getElementById('eraBannerImg');
+      delete bannerImg.dataset.fallbackApplied;
+      bannerImg.src = currentEra.img;
+      bannerImg.alt = currentEra.name;
+      bannerImg.onerror = () => handleImgError(bannerImg, currentEra.name);
+
+      document.getElementById('eraBannerPeriod').textContent = currentEra.period;
+      document.getElementById('eraBannerTitle').textContent = currentEra.name;
+      document.getElementById('eraBannerStory').textContent = currentEra.story;
+      document.getElementById('eraAudioGuideBtn').onclick = () => playAudioGuide(currentEra.name, currentEra.story, currentEra.audioAr);
+
+      document.getElementById('eraMilestonesList').innerHTML = currentEra.milestones
+        .map(m => `<span class="px-3 py-1 rounded-full bg-[#22160f] border border-gold/25 text-xs text-ivory">${m}</span>`).join('');
+
+      const linked = landmarksData.filter(l => l.eraId === selectedEraId);
+      const grid = document.getElementById('eraLinkedPlacesGrid');
+      grid.innerHTML = (linked.length ? linked : landmarksData.slice(0, 2)).map(place => `
+        <div class="rounded-2xl overflow-hidden gold-card flex flex-col justify-between">
+          <div>
+            <img src="${place.img}" alt="${place.title}" onerror="handleImgError(this, '${place.title.replace(/'/g, "\\'")}')" class="w-full h-44 object-cover" />
+            <div class="p-5">
+              <span class="text-[11px] font-bold uppercase text-gold">${place.city}</span>
+              <h4 class="font-serif text-xl font-bold text-ivory mt-1">${place.title}</h4>
+              <p class="text-xs text-sand leading-relaxed mt-2">${place.desc}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 flex items-center justify-between">
+            <button onclick="playAudioGuide('${place.title.replace(/'/g, "\\'")}', '${place.desc.replace(/'/g, "\\'")}', '${place.audioAr}')" class="inline-flex items-center gap-1.5 text-xs font-bold text-gold-light hover:underline">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Audio Guide
+            </button>
+            <button onclick="selectMapLandmark('${place.id}'); switchView('map')" class="text-xs text-ivory/80 hover:text-gold-light">View on Map &rarr;</button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function renderCultureCards(cat = 'all') {
+      const grid = document.getElementById('cultureCardsGrid');
+      const items = cat === 'all' ? cultureCatalog : cultureCatalog.filter(c => c.category === cat);
+      grid.innerHTML = items.map(item => `
+        <div class="rounded-3xl overflow-hidden gold-card flex flex-col justify-between">
+          <div>
+            <div class="relative h-48">
+              <img src="${item.img}" alt="${item.title}" onerror="handleImgError(this, '${item.title.replace(/'/g, "\\'")}')" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#150e09] via-transparent to-transparent"></div>
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-obsidian/85 border border-gold/35 text-[10px] font-bold uppercase text-gold-light">${item.tag}</span>
+            </div>
+            <div class="p-5">
+              <span class="text-xs font-arabic text-gold">${item.arabicName}</span>
+              <h3 class="font-serif text-2xl font-bold text-ivory mt-0.5">${item.title}</h3>
+              <p class="text-xs sm:text-sm text-sand leading-relaxed mt-2.5">${item.desc}</p>
+            </div>
+          </div>
+          <div class="p-5 pt-0">
+            <button onclick="playAudioGuide('${item.title.replace(/'/g, "\\'")}', '${item.desc.replace(/'/g, "\\'")}', '${item.audioAr}')" class="w-full py-2.5 rounded-full bg-[#22160f] border border-gold/35 text-gold-light text-xs font-bold hover:bg-gold hover:text-obsidian transition flex items-center justify-center gap-2">
+              <i data-lucide="volume-2" class="w-4 h-4"></i>
+              <span>${currentLang === 'en' ? 'Listen to Story' : 'اسمع الحكاية'}</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function filterCulture(cat, btn) {
+      document.querySelectorAll('.culture-tab').forEach(b => {
+        b.classList.remove('bg-gold', 'text-obsidian', 'font-bold');
+        b.classList.add('bg-[#18100b]', 'border', 'border-gold/30', 'text-ivory');
+      });
+      btn.classList.add('bg-gold', 'text-obsidian', 'font-bold');
+      btn.classList.remove('bg-[#18100b]', 'border', 'border-gold/30', 'text-ivory');
+      renderCultureCards(cat);
+    }
+
+    function scanSampleArtifact(idx) {
+      const art = sampleArtifacts[idx];
+      const img = document.getElementById('visionPreviewImg');
+      delete img.dataset.fallbackApplied;
+      img.src = art.img;
+      img.alt = art.name;
+      img.onerror = () => handleImgError(img, art.name);
+
+      document.getElementById('aiArtifactName').textContent = art.name;
+      document.getElementById('aiArtifactEra').textContent = art.era;
+      document.getElementById('aiArtifactOrigin').textContent = art.origin;
+      document.getElementById('aiArtifactMaterial').textContent = art.material;
+      document.getElementById('aiArtifactSummary').textContent = art.summary;
+      document.getElementById('aiConfidenceScore').textContent = `Match: ${art.confidence}`;
+      document.getElementById('aiArtifactAudioBtn').onclick = () => playAudioGuide(art.name, art.summary, art.audioAr);
+    }
+
+    function handleArtifactUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        document.getElementById('visionPreviewImg').src = ev.target.result;
+        document.getElementById('aiArtifactName').textContent = "Uploaded Relic Analysis";
+        document.getElementById('aiArtifactEra').textContent = "New Kingdom Period • Carved Inscription";
+        document.getElementById('aiArtifactOrigin').textContent = "Thebes / Upper Egypt";
+        document.getElementById('aiArtifactMaterial').textContent = "Limestone / Granite";
+        document.getElementById('aiConfidenceScore').textContent = "Match: 94.2%";
+        document.getElementById('aiArtifactSummary').textContent = "AI Vision detected Pharaonic iconographic proportions and hieroglyphic cartouche framing typical of New Kingdom royal monuments.";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function setPref(type, val, btn) {
+      currentPrefs[type] = val;
+      const groupClass = type === 'vibe' ? '.pref-vibe' : type === 'pace' ? '.pref-pace' : '.pref-comp';
+      document.querySelectorAll(groupClass).forEach(b => {
+        b.classList.remove('bg-gold', 'text-obsidian', 'font-bold');
+        b.classList.add('bg-[#1e140d]', 'border', 'border-gold/25', 'text-ivory');
+      });
+      btn.classList.add('bg-gold', 'text-obsidian', 'font-bold');
+      btn.classList.remove('bg-[#1e140d]', 'border', 'border-gold/25', 'text-ivory');
+      renderRecommendations();
+    }
+
+    function renderRecommendations() {
+      const scored = recommendationsPool.map(item => {
+        let score = 84;
+        if (item.vibe === currentPrefs.vibe) score += 8;
+        if (item.pace === currentPrefs.pace) score += 4;
+        if (item.companion === currentPrefs.companion) score += 3;
+        return { ...item, computedScore: Math.min(99, score) };
+      }).sort((a, b) => b.computedScore - a.computedScore).slice(0, 3);
+
+      document.getElementById('recommendationsGrid').innerHTML = scored.map(rec => `
+        <div class="rounded-3xl overflow-hidden gold-card flex flex-col justify-between">
+          <div>
+            <div class="relative h-48">
+              <img src="${rec.img}" alt="${rec.title}" onerror="handleImgError(this, '${rec.title.replace(/'/g, "\\'")}')" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#150e09] via-transparent to-transparent"></div>
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-bold">
+                ${rec.computedScore}% Match
+              </span>
+            </div>
+            <div class="p-5">
+              <span class="text-[11px] font-bold uppercase text-gold">${rec.duration}</span>
+              <h3 class="font-serif text-xl font-bold text-ivory mt-1">${rec.title}</h3>
+              <p class="text-xs sm:text-sm text-sand leading-relaxed mt-2">${rec.desc}</p>
+            </div>
+          </div>
+          <div class="p-5 pt-0 flex items-center gap-2">
+            <button onclick="playAudioGuide('${rec.title.replace(/'/g, "\\'")}', '${rec.desc.replace(/'/g, "\\'")}', 'تجربة سياحية مميزة تم ترشيحها خصيصاً حسب اهتماماتك في مصر.')" class="flex-1 py-2.5 rounded-full bg-gold text-obsidian font-bold text-xs hover:brightness-110 transition">
+              Audio Preview
+            </button>
+            <button onclick="switchView('map')" class="px-4 py-2.5 rounded-full border border-gold/35 text-gold-light text-xs font-semibold hover:bg-gold/10">
+              Map
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function playAudioGuide(title, textEn, textAr) {
+      const bar = document.getElementById('audioGuideBar');
+      bar.classList.remove('hidden');
+      document.getElementById('floatingChatTrigger').classList.add('bottom-24');
+      document.getElementById('audioTrackTitle').textContent = title;
+      document.getElementById('audioLangBadge').textContent = currentLang === 'en' ? 'EN Voice' : 'صوت مصري';
+
+      audioPlaying = true;
+      audioProgress = 12;
+      document.getElementById('audioWaveform').classList.remove('wave-paused');
+      document.getElementById('audioPlayPauseBtn').innerHTML = `<i data-lucide="pause" class="w-4 h-4 fill-current"></i>`;
+      lucide.createIcons();
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(currentLang === 'ar' && textAr ? textAr : textEn);
+        utter.lang = currentLang === 'ar' ? 'ar-EG' : 'en-US';
+        utter.rate = 0.98;
+        window.speechSynthesis.speak(utter);
+      }
+
+      clearInterval(audioInterval);
+      audioInterval = setInterval(() => {
+        if (!audioPlaying) return;
+        audioProgress = audioProgress >= 100 ? 0 : audioProgress + 2;
+        document.getElementById('audioProgressFill').style.width = `${audioProgress}%`;
+        const sec = Math.floor((audioProgress / 100) * 135);
+        const mins = String(Math.floor(sec / 60)).padStart(2, '0');
+        const rem = String(sec % 60).padStart(2, '0');
+        document.getElementById('audioTimeText').textContent = `${mins}:${rem} / 02:15`;
+      }, 450);
+    }
+
+    function toggleAudioPlay() {
+      audioPlaying = !audioPlaying;
+      const wf = document.getElementById('audioWaveform');
+      const btn = document.getElementById('audioPlayPauseBtn');
+      if (audioPlaying) {
+        wf.classList.remove('wave-paused');
+        btn.innerHTML = `<i data-lucide="pause" class="w-4 h-4 fill-current"></i>`;
+        if ('speechSynthesis' in window) window.speechSynthesis.resume();
+      } else {
+        wf.classList.add('wave-paused');
+        btn.innerHTML = `<i data-lucide="play" class="w-4 h-4 fill-current"></i>`;
+        if ('speechSynthesis' in window) window.speechSynthesis.pause();
+      }
+      lucide.createIcons();
+    }
+
+    function cycleAudioSpeed(btn) {
+      btn.textContent = btn.textContent === '1.0x' ? '1.25x' : '1.0x';
+    }
+
+    function closeAudioGuide() {
+      audioPlaying = false;
+      clearInterval(audioInterval);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('audioGuideBar').classList.add('hidden');
+      document.getElementById('floatingChatTrigger').classList.remove('bottom-24');
+    }
+
+    function toggleChatDrawer() {
+      document.getElementById('chatDrawer').classList.toggle('hidden');
+    }
+
+    function askSuggested(question) {
+      document.getElementById('chatUserInput').value = question;
+      handleChatSubmit(new Event('submit'));
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatUserInput');
+      const q = input.value.trim();
+      if (!q) return;
+
+      const box = document.getElementById('chatMessagesBox');
+      box.innerHTML += `<div class="p-3 rounded-2xl rounded-tr-none bg-gold/20 border border-gold/40 text-ivory ms-8">${q}</div>`;
+      input.value = '';
+      box.scrollTop = box.scrollHeight;
+
+      const lower = q.toLowerCase();
+      let reply = "Egypt welcomes you! You can explore Giza, Luxor, Aswan, and Historic Cairo via our Interactive Map or listen to stories with our Audio Guide.";
+      if (lower.includes('giza') || lower.includes('pyramid')) {
+        reply = "The best time to visit the Giza Pyramids is right at opening (7:30–8:00 AM) for cool weather, soft golden light, and quiet viewpoints near the Sphinx.";
+      } else if (lower.includes('koshary') || lower.includes('food')) {
+        reply = "Koshary is Egypt's iconic comfort dish combining rice, brown lentils, pasta, chickpeas, crispy fried onions, and spiced tomato-garlic sauce!";
+      } else if (lower.includes('tahteeb') || lower.includes('التحطيب')) {
+        reply = "Tahteeb (التحطيب) is an ancient Egyptian stick-fencing folk tradition from Upper Egypt recognized by UNESCO.";
+      }
+
+      setTimeout(() => {
+        box.innerHTML += `<div class="p-3 rounded-2xl rounded-tl-none bg-[#22160f] border border-gold/20 text-ivory/95 me-4 leading-relaxed">${reply}</div>`;
+        box.scrollTop = box.scrollHeight;
+      }, 450);
+    }
+
+    function openSearchModal() {
+      document.getElementById('utilityModalTitle').textContent = "Search Digital Egypt";
+      document.getElementById('utilityModalBody').innerHTML = `
+        <input type="text" oninput="runQuickSearch(this.value)" placeholder="Type Giza, Karnak, Koshary, Nefertiti..." class="w-full bg-[#1f150e] border border-gold/35 rounded-full px-4 py-2.5 text-sm text-ivory focus:outline-none focus:border-gold" />
+        <div id="quickSearchResults" class="mt-4 space-y-2 max-h-56 overflow-y-auto text-xs">
+          <p class="text-sand">Popular: Pyramids of Giza, Grand Egyptian Museum, Al-Muizz Street, Tahteeb.</p>
+        </div>
+      `;
+      document.getElementById('utilityModal').classList.remove('hidden');
+    }
+
+    function runQuickSearch(val) {
+      const box = document.getElementById('quickSearchResults');
+      if (!val.trim()) return;
+      const matches = landmarksData.filter(l => l.title.toLowerCase().includes(val.toLowerCase()) || l.city.toLowerCase().includes(val.toLowerCase()));
+      box.innerHTML = matches.length ? matches.map(m => `
+        <button onclick="closeUtilityModal(); selectMapLandmark('${m.id}'); switchView('map')" class="w-full p-2.5 rounded-xl bg-[#1e140d] hover:bg-gold/20 text-start flex items-center justify-between">
+          <span class="font-bold text-ivory">${m.title}</span>
+          <span class="text-gold text-[11px]">${m.city} &rarr;</span>
+        </button>
+      `).join('') : `<p class="text-sand">No direct monument match—try asking <strong>Ask Egypt AI</strong>!</p>`;
+    }
+
+    function openVideoModal() {
+      document.getElementById('utilityModalTitle').textContent = "Egypt: A Timeless Journey";
+      document.getElementById('utilityModalBody').innerHTML = `
+        <div class="rounded-2xl overflow-hidden border border-gold/30">
+          <img src="images/image_1.png" alt="Cinematic Preview" onerror="handleImgError(this, 'Egypt Journey')" class="w-full h-48 object-cover" />
+        </div>
+        <p class="text-xs text-sand leading-relaxed mt-3">Experience an immersive journey across the Nile Valley, from the golden sands of Giza to the living traditions of Nubia and Historic Cairo.</p>
+        <button onclick="closeUtilityModal(); playAudioGuide('Egypt: A Timeless Journey', 'Welcome to Egypt, where five thousand years of wonder meet living hospitality.', 'أهلاً بيك في مصر، أرض الحضارة والجمال.')" class="mt-4 w-full py-2.5 rounded-full bg-gold text-obsidian font-bold text-xs">Play Narration</button>
+      `;
+      document.getElementById('utilityModal').classList.remove('hidden');
+    }
+
+    function openLoginModal() {
+      document.getElementById('utilityModalTitle').textContent = "Explorer Passport";
+      document.getElementById('utilityModalBody').innerHTML = `
+        <p class="text-xs text-sand mb-4">Sign in to save your favorite landmarks, custom itineraries, and scanned museum artifacts.</p>
+        <input type="email" placeholder="explorer@egyptcompanion.com" class="w-full mb-3 bg-[#1f150e] border border-gold/30 rounded-xl px-4 py-2.5 text-xs text-ivory" />
+        <button onclick="closeUtilityModal()" class="w-full py-2.5 rounded-full bg-gold text-obsidian font-bold text-xs">Continue as Guest Explorer</button>
+      `;
+      document.getElementById('utilityModal').classList.remove('hidden');
+    }
+
+    function closeUtilityModal() {
+      document.getElementById('utilityModal').classList.add('hidden');
+    }
+
+    const heritageGalleryItems = [
+      {
+        title: "Golden Pharaonic Mask & Stele", category: "artifacts", tag: "AI Vision • GEM", location: "Grand Egyptian Museum",
+        img: "images/Golden_Pharaonic.jpg", targetView: "vision",
+        desc: "Illuminated royal funerary mask and carved hieroglyphic stele ready for instant AI Artifact Vision scanning.",
+        audioAr: "قناع فرعوني ذهبي ونقوش هيروغليفية داخل المتحف المصري الكبير."
+      },
+      {
+        title: "Pompey's Pillar & Ptolemaic Columns", category: "eras", tag: "Greco-Roman Egypt", location: "Alexandria",
+        img: "images/Pompey's.jpg", targetView: "timeline",
+        desc: "Monumental red Aswan granite column and Greco-Roman temple remains overlooking historic Alexandria.",
+        audioAr: "عمود السواري والأعمدة اليونانية الرومانية في الإسكندرية."
+      },
+      {
+        title: "Grand Egyptian Museum Atrium", category: "monuments", tag: "Modern Landmark", location: "Giza Plateau",
+        img: "images/GEM.jpg", targetView: "map",
+        desc: "The colossal statue of Ramses II welcoming visitors beneath the sunlit Grand Staircase of GEM.",
+        audioAr: "بهو المتحف المصري الكبير وتمثال رمسيس الثاني الضخم."
+      },
+      {
+        title: "Karnak Great Hypostyle Hall", category: "monuments", tag: "Ancient Egypt", location: "Luxor",
+        img: "images/Karnak.jpg", targetView: "map",
+        desc: "Towering sandstone papyrus columns carved with New Kingdom royal cartouches and sacred reliefs.",
+        audioAr: "بهو الأعمدة العظيم في معبد الكرنك بالأقصر."
+      },
+      {
+        title: "Queen Nefertiti Painted Bust", category: "artifacts", tag: "18th Dynasty", location: "Tell el-Amarna",
+        img: "images/Queen_Nefertiti.jpg", targetView: "vision",
+        desc: "Masterpiece of Amarna-period sculpture crafted from painted stucco-coated limestone.",
+        audioAr: "تمثال الملكة نفرتيتي من عصر العمارنة."
+      },
+      {
+        title: "Al-Muizz Historic Minarets", category: "eras", tag: "Islamic Cairo", location: "Historic Cairo",
+        img: "images/Al-Muizz.jpg", targetView: "timeline",
+        desc: "Lantern-lit Mamluk domes and minarets along Cairo's medieval architectural corridor.",
+        audioAr: "مآذن شارع المعز لدين الله الفاطمي في القاهرة التاريخية."
+      },
+      {
+        title: "Nubian Village & Nile Felucca", category: "culture", tag: "Living Heritage", location: "Aswan",
+        img: "images/Nubian.jpg", targetView: "culture",
+        desc: "Hand-painted Nubian homes along the Nile cataracts with traditional wooden feluccas at sunset.",
+        audioAr: "القرية النوبية ومراكب الفلوكة على نيل أسوان."
+      },
+      {
+        title: "Authentic Egyptian Koshary", category: "culture", tag: "Egyptian Cuisine", location: "Cairo",
+        img: "images/Koshary.jpg", targetView: "culture",
+        desc: "Egypt's iconic comfort dish layered with lentils, rice, pasta, crispy onions, and spiced tomato sauce.",
+        audioAr: "طبق الكشري المصري الأصيل بالبصل المقرمش والصلصة."
+      }
+    ];
+
+    function renderHeritageGallery(cat = 'all') {
+      const grid = document.getElementById('heritageGalleryGrid');
+      if (!grid) return;
+      const items = cat === 'all' ? heritageGalleryItems : heritageGalleryItems.filter(i => i.category === cat);
+      grid.innerHTML = items.map((item) => {
+        const realIdx = heritageGalleryItems.indexOf(item);
+        return `
+          <button onclick="openGalleryLightbox(${realIdx})" class="group relative rounded-2xl overflow-hidden gold-card text-start flex flex-col justify-end min-h-[220px] focus:outline-none">
+            <img src="${item.img}" alt="${item.title}" onerror="handleImgError(this, '${item.title.replace(/'/g, "\\'")}')" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b0705] via-[#0b0705]/45 to-transparent"></div>
+            <div class="relative z-10 p-4 w-full">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-obsidian/80 border border-gold/40 text-[10px] font-bold uppercase text-gold-light">${item.tag}</span>
+                <span class="w-7 h-7 rounded-full bg-obsidian/70 border border-gold/35 flex items-center justify-center text-gold-light group-hover:bg-gold group-hover:text-obsidian transition">
+                  <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+              <h3 class="font-serif text-lg font-bold text-ivory leading-snug group-hover:text-gold-light transition">${item.title}</h3>
+              <span class="text-[11px] text-sand">${item.location}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function filterGalleryPreview(cat, btn) {
+      document.querySelectorAll('.gallery-filter-btn').forEach(b => {
+        b.classList.remove('bg-gold', 'text-obsidian', 'font-bold');
+        b.classList.add('bg-[#18100b]', 'border', 'border-gold/30', 'text-ivory');
+      });
+      btn.classList.add('bg-gold', 'text-obsidian', 'font-bold');
+      btn.classList.remove('bg-[#18100b]', 'border', 'border-gold/30', 'text-ivory');
+      renderHeritageGallery(cat);
+    }
+
+    function openGalleryLightbox(idx) {
+      const item = heritageGalleryItems[idx];
+      if (!item) return;
+      document.getElementById('utilityModalTitle').textContent = item.title;
+      document.getElementById('utilityModalBody').innerHTML = `
+        <div class="rounded-2xl overflow-hidden border border-gold/35 mb-4">
+          <img src="${item.img}" alt="${item.title}" class="w-full h-60 object-cover" />
+        </div>
+        <div class="flex items-center gap-2 mb-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/40 text-[10px] font-bold uppercase text-gold-light">${item.tag}</span>
+          <span class="text-xs text-sand">${item.location}</span>
+        </div>
+        <p class="text-xs sm:text-sm text-ivory/90 leading-relaxed mb-4">${item.desc}</p>
+        <div class="flex items-center gap-2">
+          <button onclick="closeUtilityModal(); playAudioGuide('${item.title.replace(/'/g, "\\'")}', '${item.desc.replace(/'/g, "\\'")}', '${item.audioAr}')" class="flex-1 py-2.5 rounded-full bg-gold text-obsidian font-bold text-xs flex items-center justify-center gap-1.5">
+            <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Audio Guide
+          </button>
+          <button onclick="closeUtilityModal(); switchView('${item.targetView}')" class="px-4 py-2.5 rounded-full border border-gold/40 text-gold-light font-semibold text-xs hover:bg-gold/10 transition">
+            Open Section &rarr;
+          </button>
+        </div>
+      `;
+      document.getElementById('utilityModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMap('all');
+      renderTimelinePage('ancient');
+      renderCultureCards('all');
+      scanSampleArtifact(0);
+      renderRecommendations();
+      renderHeritageGallery('all');
+      lucide.createIcons();
+    });
+  </script>
+
+
+<script>
+(function(){
+  const COORDS={giza:[29.9792,31.1342],gem:[29.9942,31.119],muizz:[30.0478,31.2625],karnak:[25.7188,32.6573],alexandria:[31.2139,29.8853],aswan:[24.0258,32.8841]};
+  let map,markers={},me;
+  function initLeaflet(){
+    if(map||!window.L||!document.getElementById('leafletMap'))return;
+    map=L.map('leafletMap').setView([27.2,31.0],6);
+    const dark=L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'© OpenStreetMap contributors © CARTO'}).addTo(map);
+    let fell=false;
+    dark.on('tileerror',()=>{if(fell)return;fell=true;map.removeLayer(dark);const o=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);o.getContainer().style.filter='invert(1) hue-rotate(180deg) brightness(.9) contrast(.9)';});
+  }
+  function syncLeaflet(){
+    if(!map)return;
+    Object.values(markers).forEach(m=>map.removeLayer(m));markers={};
+    landmarksData.filter(l=>currentMapFilter==='all'||l.category===currentMapFilter).forEach(l=>{
+      const c=COORDS[l.id];if(!c)return;
+      const on=activeLandmark&&activeLandmark.id===l.id;
+      markers[l.id]=L.circleMarker(c,{radius:on?12:9,color:'#f0c980',weight:on?4:2,fillColor:'#d4a359',fillOpacity:.95}).addTo(map).bindTooltip(l.city).on('click',()=>selectMapLandmark(l.id));
+    });
+  }
+  const _rm=renderMap;renderMap=function(f){_rm(f);syncLeaflet();};
+  const _sv=switchView;switchView=function(v){_sv(v);if(v==='map')setTimeout(()=>{initLeaflet();if(map){map.invalidateSize();syncLeaflet();}},80);};
+  window.locateMe=function(){
+    const msg=document.getElementById('mapLocMsg');initLeaflet();
+    if(!navigator.geolocation){msg.textContent='Location is not available on this device.';return;}
+    msg.textContent='Finding you...';
+    navigator.geolocation.getCurrentPosition(p=>{
+      const ll=[p.coords.latitude,p.coords.longitude];
+      if(me)map.removeLayer(me);
+      me=L.circleMarker(ll,{radius:9,color:'#2dd4bf',weight:3,fillColor:'#2dd4bf',fillOpacity:.9}).addTo(map).bindTooltip('You are here');
+      const km=(a,b)=>{const r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(b[0]-a[0])*r;return Math.sqrt(x*x+y*y)*6371};
+      let best=null,d=1e9;landmarksData.forEach(l=>{const c=COORDS[l.id];if(c){const k=km(ll,c);if(k<d){d=k;best=l;}}});
+      map.setView(ll,best&&d<60?11:6);
+      msg.textContent=best?`Nearest: ${best.title} (${Math.round(d)} km)`:'Location found.';
+      if(best)selectMapLandmark(best.id);
+    },()=>{msg.textContent='Location is off. Allow it in your browser, or pick a pin.';},{timeout:10000});
+  };
+  const el=(id)=>document.getElementById(id);
+  el('aboutWhy').innerHTML=[['map-pinned','Travel info is scattered across many apps'],['landmark','Hard to understand the history behind places'],['scan-face','Hard to know what an artifact is'],['compass','Hard to find tours that match your interests']].map(a=>`<div class="gold-card rounded-2xl p-5 flex items-center gap-3"><i data-lucide="${a[0]}" class="w-6 h-6 text-gold shrink-0"></i><p class="text-sm text-ivory">${a[1]}</p></div>`).join('');
+  el('aboutTeam').innerHTML=[['Youssef Hesham','Cybersecurity Engineer'],['Mohamed Reda','Backend Developer'],['Mohamed Gameel','Frontend Developer']].map(a=>`<div class="gold-card rounded-2xl p-4 text-center"><div class="w-14 h-14 mx-auto rounded-full border border-gold/50 bg-gold/10 flex items-center justify-center font-cinzel text-gold-light">${a[0].split(' ').map(w=>w[0]).join('')}</div><h4 class="font-serif text-lg font-bold text-ivory mt-2">${a[0]}</h4><p class="text-xs text-sand">${a[1]}</p></div>`).join('');
+  el('aboutFaq').innerHTML=[['What is AMUN?','A travel companion for Egypt: map, history, culture, artifact identification, AI answers and local trips.'],['Is it free?','Yes. Exploring AMUN is free for travelers.'],['Is artifact identification always right?','No. When the AI is not sure, it says so instead of guessing.'],['Which countries are supported?','Egypt first. We add a country only when we have reliable information for it.'],['How do I report a mistake?','Email oudacs@gmail.com or message us on WhatsApp.']].map(a=>`<details class="gold-card rounded-2xl p-4"><summary class="cursor-pointer text-sm font-semibold text-gold-light">${a[0]}</summary><p class="text-sm text-sand mt-2">${a[1]}</p></details>`).join('');
+  window.addEventListener('load',()=>{lucide.createIcons();setTimeout(()=>{const l=el('loader');if(l){l.style.opacity=0;setTimeout(()=>l.remove(),500);}},900);});
+})();
+</script>
+
+<script>
+(function(){
+  const WK=[[/pyramid|giza|hero|sunset/i,'Giza pyramid complex'],[/gem|grand/i,'Grand Egyptian Museum'],[/muizz|khalili|islamic|cairo/i,'Al-Muizz Street'],[/karnak|luxor/i,'Karnak'],[/alexandria|qaitbay/i,'Citadel of Qaitbay'],[/aswan|nubian|philae/i,'Philae'],[/greco|roman|ptolem/i,'Temple of Edfu'],[/modern/i,'Cairo Tower'],[/tahteeb|tahtib/i,'Tahtib'],[/oud/i,'Oud'],[/kosha?ry|kushari/i,'Koshari'],[/khayamiya/i,'Khayamiya'],[/papyrus/i,'Papyrus'],[/ahwa|coffee/i,'Coffeehouse'],[/nefertiti|image_9/i,'Nefertiti Bust'],[/ram[e]?ses/i,'Ramesses II'],[/vision|artifact|mask|tut/i,'Mask of Tutankhamun']];
+  const cache={};
+  function wikiTitle(i){
+    if(i.dataset.wiki)return i.dataset.wiki;
+    const k=(i.dataset.orig||'')+' '+(i.alt||'')+' '+((i.closest('div')||{}).textContent||'').slice(0,80);
+    const m=WK.find(w=>w[0].test(k));return m?m[1]:'Egypt';
+  }
+  async function wikiFix(img,title){
+    if(img.dataset.wk)return;img.dataset.wk=1;
+    try{
+      const d=await(cache[title]||(cache[title]=fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title)).then(r=>r.json())));
+      const t=d.thumbnail&&d.thumbnail.source,o=d.originalimage&&d.originalimage.source;
+      if(!t&&!o)return;
+      img.onerror=()=>{img.onerror=null;img.src=o||t;};
+      img.src=t?t.replace(/\/\d+px-([^\/]+)$/,'/900px-$1'):o;
+    }catch(e){}
+  }
+  window.addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&!i.dataset.wk&&!(i.src||'').startsWith('data:')){i.dataset.orig=i.getAttribute('src')||'';wikiFix(i,wikiTitle(i));}},true);
+  const sweep=()=>document.querySelectorAll('img').forEach(i=>{if(i.dataset.wk)return;const src=i.src||'';if(src.startsWith('data:image/svg')||(i.complete&&i.naturalWidth===0&&i.getAttribute('src')))wikiFix(i,wikiTitle(i));});
+  window.addEventListener('load',()=>{sweep();setTimeout(sweep,1500);});
+
+  const card=(t,sub,line,wiki,extra)=>`<div class="gold-card rounded-2xl overflow-hidden"><div class="pic"><img data-wiki="${wiki}" alt="${t}"><div class="cap"><span class="text-[11px] font-semibold text-gold-light">${sub}</span><h3 class="font-serif text-xl font-bold text-ivory">${t}</h3></div></div><div class="p-4"><p class="text-xs text-sand">${line}</p>${extra||''}</div>`+'</div>';
+  const MUS=[['Grand Egyptian Museum','Giza','Home of the Tutankhamun collection, near the Pyramids.','Grand Egyptian Museum'],['Egyptian Museum (Tahrir)','Cairo','The classic museum of pharaonic treasures in Downtown Cairo.','Egyptian Museum'],['National Museum of Egyptian Civilization','Cairo','Walk through 7,000 years of Egyptian life.','National Museum of Egyptian Civilization'],['Luxor Museum','Luxor','A small, well-lit museum of Theban art.','Luxor Museum'],['Nubian Museum','Aswan','The story of Nubian culture and the Nile.','Nubia Museum']];
+  const ART=[["Tutankhamun's Golden Mask",'Egyptian Museum / GEM','A royal funerary mask of gold and lapis.','Mask of Tutankhamun'],['Statue of Khafre','Egyptian Museum','The builder of the second pyramid, carved in diorite.','Khafre'],['Narmer Palette','Egyptian Museum','An early record of a unified Egypt.','Narmer Palette'],['Rosetta Stone','British Museum, London','The key that unlocked hieroglyphs.','Rosetta Stone']];
+  const listen=(t,l)=>`<button onclick="playAudioGuide('${t.replace(/'/g,"\\'")}','${l.replace(/'/g,"\\'")}','')" class="mt-3 px-3 py-1.5 rounded-full bg-gold text-obsidian text-[11px] font-bold">🔊 Listen</button>`;
+  document.getElementById('museumGrid').innerHTML=MUS.map(m=>card(m[0],m[1],m[2],m[3],listen(m[0],m[2]))).join('');
+  document.getElementById('artifactGrid').innerHTML=ART.map(m=>card(m[0],m[1],m[2],m[3],listen(m[0],m[2]))).join('');
+  const TRIPS=[['Pyramids & Sphinx half-day','Giza','Half day · Starts in Cairo','Giza pyramid complex'],['Valley of the Kings day tour','Luxor','Full day · Starts in Luxor','Valley of the Kings'],['Karnak Temple walk','Luxor','2 hours · Starts in Luxor','Karnak'],['Abu Simbel sunrise trip','Aswan','Full day · Starts in Aswan','Abu Simbel temples'],['Old Cairo food walk','Cairo','3 hours · Starts in Cairo','Koshari'],['Nile felucca at sunset','Aswan','1 hour · Starts in Aswan','Felucca']];
+  document.getElementById('tripGrid').innerHTML=TRIPS.map((t,i)=>card(t[0],t[1],t[2]+' · Price: Not provided',t[3],`<div class="flex items-center justify-between mt-3"><span class="text-[10px] px-2 py-1 rounded-full border border-gold/30 text-sand">Sample listing</span><button onclick="openInquiry(${i})" class="px-4 py-1.5 rounded-full bg-gradient-to-r from-[#f0c980] to-[#c49245] text-obsidian text-xs font-bold">Send inquiry</button></div>`)).join('');
+  window.openInquiry=function(i){
+    document.getElementById('utilityModalTitle').textContent='Inquiry: '+TRIPS[i][0];
+    document.getElementById('utilityModalBody').innerHTML=`<form id="inqForm" class="space-y-3 text-xs"><input required placeholder="Your name" class="w-full bg-[#1c120c] border border-gold/25 rounded-xl px-3 py-2.5 text-ivory"><input required type="email" placeholder="Email" class="w-full bg-[#1c120c] border border-gold/25 rounded-xl px-3 py-2.5 text-ivory"><div class="grid grid-cols-2 gap-3"><input type="date" class="bg-[#1c120c] border border-gold/25 rounded-xl px-3 py-2.5 text-ivory"><input type="number" min="1" placeholder="Group size" class="bg-[#1c120c] border border-gold/25 rounded-xl px-3 py-2.5 text-ivory"></div><textarea rows="3" placeholder="Message" class="w-full bg-[#1c120c] border border-gold/25 rounded-xl px-3 py-2.5 text-ivory"></textarea><button class="w-full py-3 rounded-full bg-gradient-to-r from-[#f0c980] to-[#c49245] text-obsidian font-bold">Send inquiry</button></form>`;
+    document.getElementById('utilityModal').classList.remove('hidden');
+    document.getElementById('inqForm').onsubmit=e=>{e.preventDefault();document.getElementById('utilityModalBody').innerHTML=`<div class="text-center space-y-2 py-4"><p class="font-serif text-2xl text-gold-light">Request sent</p><p class="font-mono text-ivory">AMUN-REQ-${String(Math.floor(Math.random()*9000)+1000)}</p><p class="text-xs text-sand">AMUN does not process payments. The provider will confirm your request.</p></div>`;};
+  };
+  window.toggleTheme=function(){const l=document.documentElement.classList.toggle('light');try{localStorage.setItem('amunTheme',l?'light':'dark');}catch(e){}};
+  try{if(localStorage.getItem('amunTheme')==='light')document.documentElement.classList.add('light');}catch(e){}
+  window.addEventListener('load',()=>lucide.createIcons());
+  document.querySelectorAll('#museumGrid img,#artifactGrid img,#tripGrid img').forEach(i=>wikiFix(i,i.dataset.wiki));
+})();
+</script>
+</body></html>
